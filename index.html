@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.56</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.58</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -929,7 +929,7 @@ const CAL_PADRAO={
 "2026-09":[2,3,4,8,9,10,11,14,15,16,17,18,21,22,23,24,25,28],
 "2026-10":[1,2,5,6,7,8,9,13,14,15,16,19,20,21,22,23,26,27],
 "2026-11":[3,4,5,6,7,9,10,11,12,13,16,17,18,19,23,24,25,26],
-"2026-12":[2,3,4,7,9,10,11,14,15,16,17,18,21,22,23,24,26,28]};
+"2026-12":[3,4,7,8,9,10,11,14,15,16,17,18,19,21,22,23,24,28]};
 // cal[mês] = 18 datas "AAAA-MM-DD" (ou "" se não tiver)
 let cal={};
 Object.entries(CAL_PADRAO).forEach(([m,dias])=>cal[m]=dias.map(d=>m+"-"+p2(d)));
@@ -1325,10 +1325,10 @@ function ultimaLeituraReal(m,n,loc){if(loc===undefined)loc=locAtual();let u="";r
 // Cidade principal = onde você mais lança. O calendário do app é dela; cidade de ajuda só tem ciclo com leitura real.
 function cidadePrincipal(){const c={};registros.forEach(r=>{if(r.ajuda)return;const k=normLoc(r.localidade);if(k)c[k]=(c[k]||0)+1});let m="",n=0;for(const k in c)if(c[k]>n){n=c[k];m=k}return m}
 function cicloReal(data,n,loc){const ant=somaMes(data.slice(0,7),-1),real=ultimaLeituraReal(ant,n,loc),cp=cidadePrincipal();
-  if(!real&&loc&&cp&&loc!==cp)return null;
+  if(!real&&loc&&cp&&loc!==cp&&!ehNossa(loc))return null;
   // Regra da ANEEL: o ciclo conta sempre a partir do dia do CALENDÁRIO do mês passado (atraso do mês passado não conta).
   // Só cidade de ajuda, sem calendário, usa o dia em que foi lida de verdade.
-  const base=(!loc||!cp||loc===cp)?(diaDaEtapa(ant,n)||real):(real||diaDaEtapa(ant,n));return base?diasEntre(data,base):null}
+  const base=(!loc||!cp||loc===cp||ehNossa(loc))?(diaDaEtapa(ant,n)||real):(real||diaDaEtapa(ant,n));return base?diasEntre(data,base):null}
 // Monta um mês: 18 dias úteis seguidos, com a Etapa 01 uns 30 dias depois da Etapa 01 do mês anterior
 function gerarMes(m){
   const ant=cal[somaMes(m,-1)];if(!ant||!ant[0])return null;
@@ -1529,11 +1529,11 @@ function coletarLancamentos(){
       if(de===""||ate===""||b<a)return {erro:"Confira os campos DE e ATÉ do livro "+livro+"."};
       const qv=r.querySelector(".r-qtd").value,q=qv===""?b-a+1:Number(qv);
       if(!(q>0))return {erro:"Informe uma quantidade válida para o livro "+livro+"."};
-      saida.push({livro,de:a,ate:b,qtd:q,particionado:true,com:nomesDaLinha(r),etapa:(r._end&&r._end.etapa)||0,pda:r._end?{end:r._end.end,lim:r._end.lim,km:r._end.km}:undefined,releitura:r.querySelector(".r-rel").checked||undefined});
+      saida.push({livro,de:a,ate:b,qtd:q,particionado:true,com:nomesDaLinha(r),etapa:(r._end&&r._end.etapa)||0,...(r._end&&cidadePorCod(r._end.cod)?{localidade:cidadePorCod(r._end.cod)}:{}),pda:r._end?{end:r._end.end,lim:r._end.lim,km:r._end.km}:undefined,releitura:r.querySelector(".r-rel").checked||undefined});
     }else{
       const q=Number(r.querySelector(".r-qtd").value);
       if(!(q>0))return {erro:"Informe uma quantidade válida para o livro "+livro+"."};
-      saida.push({livro,de:null,ate:null,qtd:q,particionado:false,etapa:(r._end&&r._end.etapa)||0,pda:r._end?{end:r._end.end,lim:r._end.lim,km:r._end.km}:undefined,releitura:r.querySelector(".r-rel").checked||undefined});
+      saida.push({livro,de:null,ate:null,qtd:q,particionado:false,etapa:(r._end&&r._end.etapa)||0,...(r._end&&cidadePorCod(r._end.cod)?{localidade:cidadePorCod(r._end.cod)}:{}),pda:r._end?{end:r._end.end,lim:r._end.lim,km:r._end.km}:undefined,releitura:r.querySelector(".r-rel").checked||undefined});
     }
   }
   const vistos=new Set(),unicos=[];let repetidos=0;
@@ -1563,7 +1563,7 @@ $("saveAll").onclick=()=>{
   const ja=r.saida.filter(x=>!x.pda&&!jaMes(x)&&registros.some(g=>g.data===data&&g.etapa===(x.etapa||etapa)&&g.livro===x.livro)).map(x=>x.livro);
   if(ja.length&&!confirm("O(s) livro(s) "+ja.join(", ")+" já foi(ram) salvo(s) nesta data e etapa. Salvar de novo?"))return;
   const prontuario=$("prontuario").value.trim();guardarPront(localidade,prontuario);
-  const ehAjuda=!!ajuda;
+  const ehAjuda=!!ajuda&&!ehNossa(localidade);
   // Releitura digitada (sem foto): o livro já foi lançado antes? usa a etapa dele
   const relOutra=r.saida.filter(x=>x.releitura&&!x.etapa).map(x=>({x,e:etapaDoLivroConhecido(x.livro)})).filter(o=>o.e&&o.e!==etapa);
   if(relOutra.length&&confirm("📝 Releitura:\n\n"+relOutra.map(o=>"• Livro "+o.x.livro+" é da Etapa "+p2(o.e)).join("\n")+"\n\nLançar na etapa do livro? (Cancelar = fica na Etapa "+p2(etapa)+")"))relOutra.forEach(o=>o.x.etapa=o.e);
@@ -1578,9 +1578,9 @@ $("saveAll").onclick=()=>{
     // livro da foto que já foi salvo nesta data e etapa: atualiza o que já existe, não duplica
     const et=x.etapa||etapa,mesL=dataDoLivro(x,et,data).slice(0,7);
     // mesmo livro já lançado neste mês e nesta etapa (ex.: foto do PDA lida de novo): atualiza, não duplica
-    let ex=x.pda?registros.find(g=>g.data===dataDoLivro(x,et,data)&&g.etapa===et&&g.livro===x.livro&&normLoc(g.localidade)===normLoc(localidade)):null;
-    if(!ex)ex=registros.find(g=>g.releitura&&g.etapa===et&&g.livro===x.livro&&g.data.startsWith(mesL)&&(x.releitura||(x.pda&&x.qtd<=20))&&normLoc(g.localidade)===normLoc(localidade));
-    if(!ex&&(x.releitura||(x.pda&&x.qtd<=20)))ex=registros.find(g=>g.releitura&&g.aguarda&&g.livro===x.livro&&normLoc(g.localidade)===normLoc(localidade));
+    let ex=x.pda?registros.find(g=>g.data===dataDoLivro(x,et,data)&&g.etapa===et&&g.livro===x.livro&&normLoc(g.localidade)===normLoc(x.localidade||localidade)):null;
+    if(!ex)ex=registros.find(g=>g.releitura&&g.etapa===et&&g.livro===x.livro&&g.data.startsWith(mesL)&&(x.releitura||(x.pda&&x.qtd<=20))&&normLoc(g.localidade)===normLoc(x.localidade||localidade));
+    if(!ex&&(x.releitura||(x.pda&&x.qtd<=20)))ex=registros.find(g=>g.releitura&&g.aguarda&&g.livro===x.livro&&normLoc(g.localidade)===normLoc(x.localidade||localidade));
     if(ex&&ex.aguarda){delete ex.aguarda;ex.voltou=hoje();x.releitura=true}
     if(ex&&ex.releitura&&!x.releitura)x.releitura=true;
     if(ex)atualizados.push(x.livro);
@@ -1855,7 +1855,7 @@ function abrirLixeira(){const a=lerLixeira().slice().sort((x,y)=>String(y.apagad
   if(!it.length)it.push({e:"👍",t:"A lixeira está vazia",s:"nenhum livro apagado",fn:()=>{}});
   it.push({sep:1},{e:"🗑️",t:"Mandar a Etapa "+p2(etapa)+" pra lixeira",s:"só os livros que ainda não foram executados · "+nomeMes(mes()),verm:1,fn:()=>$("lixeira").click()});
   abrirFolha("🗑️ Lixeira",it)}
-function abrirAjudaMes(m){const box=$("cartaoComp"),cp=cidadePrincipal(),tot={},liv={};registros.forEach(r=>{if(r.data.startsWith(m)&&!r.releitura&&r.qtd){const k=normLoc(r.localidade);if(k===cp)return;tot[k]=(tot[k]||0)+r.qtd;liv[k]=(liv[k]||0)+1}});
+function abrirAjudaMes(m){const box=$("cartaoComp"),cp=cidadePrincipal(),tot={},liv={};registros.forEach(r=>{if(r.data.startsWith(m)&&!r.releitura&&r.qtd){const k=normLoc(r.localidade);if(k===cp||ehNossa(k))return;tot[k]=(tot[k]||0)+r.qtd;liv[k]=(liv[k]||0)+1}});
   const ks=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),q=ks.reduce((t,k)=>t+tot[k],0);
   box.innerHTML=`<b class="comp-tit" style="color:#9a3412!important">🤝 Ajuda em ${nomeMes(m)}</b>`+ks.map(k=>`<div class="comp-linha" data-cid="${esc(k)}"><div><b>📍 ${esc(nomeCidade(k,m))}</b><small>${liv[k]} livro${liv[k]>1?"s":""} · toque pra ver os livros</small></div><b>${tot[k].toLocaleString("pt-BR")} ›</b></div>`).join("")+
     `<div class="comp-linha sel" style="cursor:default"><div><b>Total da ajuda</b><small>${ks.length} cidade${ks.length>1?"s":""}</small></div><b>${q.toLocaleString("pt-BR")}</b></div>${filtroCidade&&tot[filtroCidade]?'<button type="button" class="comp-rank" id="ajTodas">✕ Ver todas as cidades</button>':""}<button type="button" class="comp-ok">Ok</button>`;
@@ -1866,12 +1866,12 @@ function abrirTotalCidades(){
   const m=mes(),tot={};registros.forEach(r=>{if(r.data.startsWith(m)){const k=normLoc(r.localidade);tot[k]=(tot[k]||0)+(r.releitura?0:r.qtd)}});
   const ks=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),geral=ks.reduce((t,k)=>t+tot[k],0),cp=cidadePrincipal(),box=$("cartaoComp");
   if(!geral)return;
-  const ajuda=ks.filter(k=>k!==cp).reduce((t,k)=>t+tot[k],0);
-  box.innerHTML=`<b class="comp-tit">📊 Leituras de ${nomeMes(m)}</b>`+ks.map(k=>`<div class="comp-linha" data-cid="${esc(k)}"><div><b>📍 ${esc(nomeCidade(k,m))}</b><small>${k===cp?"sua cidade":"ajuda"} · toque pra ver os livros</small></div><b>${tot[k].toLocaleString("pt-BR")} ›</b></div>`).join("")+
+  const ajuda=ks.filter(k=>k!==cp&&!ehNossa(k)).reduce((t,k)=>t+tot[k],0);
+  box.innerHTML=`<b class="comp-tit">📊 Leituras de ${nomeMes(m)}</b>`+ks.map(k=>`<div class="comp-linha" data-cid="${esc(k)}"><div><b>📍 ${esc(nomeCidade(k,m))}</b><small>${k===cp?"sua cidade":ehNossa(k)?"sua área":"ajuda"} · toque pra ver os livros</small></div><b>${tot[k].toLocaleString("pt-BR")} ›</b></div>`).join("")+
     (()=>{const nlLiv=mm=>registros.filter(r=>r.data.startsWith(mm)).reduce((t,r)=>t+(r.nl||0),0),im=impDoMes(m,()=>true).reduce((t,x)=>t+x.qtd,0)+nlLiv(m),ia=impDoMes(somaMes(m,-1),()=>true).reduce((t,x)=>t+x.qtd,0)+nlLiv(somaMes(m,-1));if(!im&&!ia)return "";
       const pc=geral?(im/geral*100).toFixed(1).replace(".",","):"0",dif=ia?Math.round((im-ia)/ia*100):null;
       return `<div class="comp-linha" data-nl="1" style="border-color:#fecaca;background:#fef2f2"><div><b style="color:#b91c1c">🚫 Não lidos</b><small>${pc}% do total${ia?` · ${nomeMes(somaMes(m,-1))}: ${ia}`:""} · toque pra ver a lista ›</small></div><span style="text-align:right"><b style="color:#b91c1c">${im}</b>${dif!=null?`<small style="display:block;font-size:10px;font-weight:800;color:${dif>0?"#b91c1c":"#15803d"}">${dif>0?"▲ "+dif+"% a mais":dif<0?"▼ "+Math.abs(dif)+"% a menos":"igual"}</small>`:""}</span></div>`})()+
-    `<div class="comp-linha sel" style="cursor:default"><div><b>Total geral</b>${ajuda&&cp&&tot[cp]?`<small>${esc(nomeCidade(cp,m))} ${tot[cp].toLocaleString("pt-BR")} + ajuda ${ajuda.toLocaleString("pt-BR")}</small>`:""}</div><b>${geral.toLocaleString("pt-BR")}</b></div><button type="button" class="comp-ok">Ok</button>`;
+    `<div class="comp-linha sel" style="cursor:default"><div><b>Total geral</b>${ajuda&&cp&&tot[cp]?`<small>${ks.filter(k=>k!==cp&&ehNossa(k)).length?"sua área":esc(nomeCidade(cp,m))} ${(geral-ajuda).toLocaleString("pt-BR")} + ajuda ${ajuda.toLocaleString("pt-BR")}</small>`:""}</div><b>${geral.toLocaleString("pt-BR")}</b></div><button type="button" class="comp-ok">Ok</button>`;
   box.querySelector(".comp-ok").onclick=()=>box.hidden=true;
   box.querySelectorAll("[data-nl]").forEach(l=>l.onclick=()=>abrirNaoLidosMes(m));
   // tocou numa cidade: fecha e mostra a lista dos livros dela lá embaixo
@@ -1919,7 +1919,7 @@ function sairAjuda(){
 }
 function atualizarFaixaAjuda(){
   if(!ajuda)return;const c=$("localidade").value.trim(),f=$("ajudaFaixa");f.hidden=false;
-  f.innerHTML=`<span>🤝 Ajuda${c?" em "+esc(c):""} · escolha a etapa deles lá em cima. Depois de salvar volta pra ${esc(ajuda.loc.trim()||"sua cidade")}.</span><button type="button" id="ajudaCancelar">Cancelar</button>`;
+  f.innerHTML=`<span>🤝 Ajuda${c?" em "+esc(c):""}${ehNossa(c)?" · ✅ essa é da sua área, não conta como ajuda":""} · escolha a etapa deles lá em cima. Depois de salvar volta pra ${esc(ajuda.loc.trim()||"sua cidade")}.</span><button type="button" id="ajudaCancelar">Cancelar</button>`;
   $("ajudaCancelar").onclick=sairAjuda;
 }
 function render(){atualizarNomes();
@@ -1927,7 +1927,7 @@ function render(){atualizarNomes();
   $("total").textContent=tot.toLocaleString("pt-BR");
   // 📍 sua cidade e 🤝 ajuda (outras cidades) no mês — só aparecem quando teve ajuda
   {const m=mes(),cp=cidadePrincipal(),tot={};registros.forEach(r=>{if(r.data.startsWith(m)&&!r.releitura&&r.qtd){const k=normLoc(r.localidade);tot[k]=(tot[k]||0)+r.qtd}});
-   const ks=Object.keys(tot),aj=ks.filter(k=>k!==cp),qa=aj.reduce((t,k)=>t+tot[k],0),b1=$("cpMesBtn"),b2=$("ajMesBtn"),tem=aj.length>0&&!!tot[cp];
+   const ks=Object.keys(tot),aj=ks.filter(k=>k!==cp&&!ehNossa(k)),qa=aj.reduce((t,k)=>t+tot[k],0),b1=$("cpMesBtn"),b2=$("ajMesBtn"),tem=aj.length>0&&!!tot[cp];
    if(b1){b1.hidden=!tem;if(tem){b1.innerHTML=(/^tatu[ií]/i.test(nomeCidade(cp,m))?`<img class="brasao" src="${BRASAO_TATUI}" alt="Tatuí">`:"📍 "+esc(nomeCidade(cp,m)))+" "+tot[cp].toLocaleString("pt-BR");b1.setAttribute("aria-label",nomeCidade(cp,m)+": "+tot[cp].toLocaleString("pt-BR")+" leituras");b1.classList.toggle("ativa",filtroCidade===cp&&!filtroRel);b1.title="Leituras em "+nomeCidade(cp,m)+" no mês — toque pra ver só os livros daqui";
      b1.onclick=()=>{filtroRel=false;filtroCidade=filtroCidade===cp?"":cp;$("lista").hidden=false;$("listaSeta").textContent="▲";render();if(filtroCidade)$("listaHead").scrollIntoView({behavior:"smooth",block:"start"})}}}
    if(b2){const so=aj.length>0&&(tem||ks.length>=2);b2.hidden=!so;if(so){b2.textContent="🤝 ▾";b2.classList.toggle("ativa",!!filtroCidade&&aj.includes(filtroCidade)&&!filtroRel);b2.title="Ajuda em outras cidades: "+qa.toLocaleString("pt-BR")+" leituras — toque pra ver";b2.setAttribute("aria-label",b2.title);b2.onclick=()=>abrirAjudaMes(m)}}}
@@ -2043,6 +2043,16 @@ function ratearEtapas(todos){
   });
   if(mudou)try{localStorage.setItem(KEY,JSON.stringify(registros))}catch(e){}
 }
+// 🏠 Cidades que são responsabilidade nossa: nunca contam como "ajuda em outra cidade"
+const CIDADES_NOSSAS=["tatui","quadra","cesario lange","torre de pedra","porangaba"];
+// 🔢 código da cidade (o 2º número da linha do PDA: "B, 0200, 11, 001282") → nome
+const CIDADES_COD={"0200":"Tatuí","0201":"Quadra","0207":"Cesário Lange","0210":"Porangaba","0212":"Torre de Pedra"};
+function cidadePorCod(c){c=String(c||"").replace(/\D/g,"");return c?(CIDADES_COD[c.padStart(4,"0")]||""):""}
+function ehNossa(loc){const k=normLoc(loc);return !!k&&CIDADES_NOSSAS.some(c=>k===c||k.startsWith(c+" "))}
+try{if(!localStorage.getItem(KEY+"_fix_nossas")){let n=0;registros.forEach(r=>{if(r.ajuda&&ehNossa(r.localidade)){delete r.ajuda;n++}});impedimentos.forEach(x=>{if(x.ajuda&&ehNossa(x.localidade)){delete x.ajuda;n++}});if(n){localStorage.setItem(KEY,JSON.stringify(registros));salvarImp()}localStorage.setItem(KEY+"_fix_nossas","1")}}catch(e){}
+try{if(!localStorage.getItem(KEY+"_fix_cal_dez26")){const o=JSON.parse(localStorage.getItem(CALKEY)||"{}");if(o["2026-12"]){delete o["2026-12"];localStorage.setItem(CALKEY,JSON.stringify(o))}
+  calApagados=calApagados.filter(m=>m!=="2026-12");localStorage.setItem(CALDELKEY,JSON.stringify(calApagados));cal["2026-12"]=CAL_PADRAO["2026-12"].map(d=>"2026-12-"+p2(d));
+  prov.delete("2026-12");editados.delete("2026-12");localStorage.setItem(PROVKEY,JSON.stringify([...prov]));localStorage.setItem(PROVKEY+"_editados",JSON.stringify([...editados]));localStorage.setItem(KEY+"_fix_cal_dez26","1")}}catch(e){}
 {const _render=render;render=function(){try{ratearEtapas()}catch(e){}return _render.apply(this,arguments)}}
 function atualizarChip(){
   // Fala da data escolhida lá em cima (se for hoje, escreve "Hoje")
@@ -3291,7 +3301,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.56";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.58";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3401,7 +3411,7 @@ function lerListaPDA(texto){
     // linha do limite/km fecha o livro
     if(cur&&(/limite/i.test(l)||/\bkm\b/i.test(l))){const d=l.match(/(\d{2}\/\d{2}\/\d{4})/);if(d)cur.lim=d[1];const k=kmDe(l);if(k)cur.km=k;cur=null;return}
     const h=l.match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{5,6})\D*?(\d+)\s*[\/|]\s*(\d+)/);
-    if(h){cur={livro:h[3],etapa:+h[2],qtd:+h[5],end:"",lim:"",km:""};out.push(cur);return}
+    if(h){cur={livro:h[3],etapa:+h[2],cod:h[1],qtd:+h[5],end:"",lim:"",km:""};out.push(cur);return}
     if(cur){const t=l.replace(/^[^A-Za-z0-9]+/,"");if(t.replace(/[^A-Za-z0-9]/g,"").length>=2)cur.end+=(cur.end?" ":"")+t}
   });
   return out.filter(x=>x.qtd>0).map(x=>({...x,end:x.end.replace(/^R(?=\d)/,"R ").replace(/\s+/g," ").trim()}));
@@ -3429,7 +3439,7 @@ function pdaMostrar(n){
   pdaFaixa();if(!pdaFila.length)return;
   pdaSync();
   [...$("livroRows").children].forEach(r=>{const vazio=!r.querySelector(".r-livro").value.trim()&&r.querySelector(".r-qtd").value==="";if(r._end||vazio)r.remove()});
-  pdaFila.forEach(x=>{criarLinha(false,{livro:x.livro,qtd:x.qtd,part:false,rel:x.rel});const r=$("livroRows").lastElementChild;r._it=x;r.querySelector(".r-qtd").classList.add("auto");pdaPin(r,{end:x.end,lim:x.lim,km:x.km,etapa:x.etapa})});
+  pdaFila.forEach(x=>{criarLinha(false,{livro:x.livro,qtd:x.qtd,part:false,rel:x.rel});const r=$("livroRows").lastElementChild;r._it=x;r.querySelector(".r-qtd").classList.add("auto");pdaPin(r,{end:x.end,lim:x.lim,km:x.km,etapa:x.etapa,cod:x.cod})});
   criarLinha(false,{part:false});salvarRascunho();pdaSalvarFila();
 }
 // Salvou: tira da fila o que foi salvo
@@ -3454,6 +3464,7 @@ function pdaDetalhe(r){
 }
 function preencherDoPDA(itens,et){
   pdaFila=itens.map(x=>({...x}));pdaSalvarFila();
+  {const nm=cidadePorCod((itens.find(x=>cidadePorCod(x.cod))||{}).cod);if(nm&&!ajuda&&$("localidade")){$("localidade").value=nm;$("localidade").dispatchEvent(new Event("input",{bubbles:true}));toast("📍 Cidade pelo código: "+nm)}}
   escolherEtapa(pdaFila[0].etapa);
 }
 $("pdaBtn").onclick=()=>$("pdaArq").click();
@@ -3480,7 +3491,7 @@ async function iaChamar(parts){
 }
 async function iaLer(file,instr){if(!iaChave||navigator.onLine===false)return null;const b64=await fotoBase64(file);const j=await iaChamar([{text:instr},{inline_data:{mime_type:"image/jpeg",data:b64}}]);iaErro="";desenharIA();return j}
 let iaAvisou=false;function iaFalhou(err){iaErro=String(err&&err.message||err);desenharIA();if(!iaAvisou){iaAvisou=true;setTimeout(()=>iaAvisou=false,8000);alert("🤖 A IA não conseguiu ler agora ("+iaErro+").\nVou usar o leitor do celular.")}}
-const IA_CAIXA='Esta é uma foto da tela "Caixa de Entrada" de um PDA de leitura de energia. Cada livro tem uma linha como "B, 0200, 11, 001282" (o 3º número é a ETAPA, o último é o LIVRO com 6 dígitos) e à direita "0/232" (o número depois da barra é a QUANTIDADE de leituras). Embaixo vem o endereço, depois "Limite: dd/mm/aaaa" e a distância em Km. Leia TODOS os livros que aparecem inteiros na foto, na ordem. Responda só JSON: {"livros":[{"etapa":11,"livro":"001282","qtd":232,"end":"R DONA MARIA JOAQUINA RODRIGUES, 100, JD PAULISTA, TATUI, SP","lim":"16/10/2026","km":"5,18"}]}. Se não tiver livro, {"livros":[]}.';
+const IA_CAIXA='Esta é uma foto da tela "Caixa de Entrada" de um PDA de leitura de energia. Cada livro tem uma linha como "B, 0200, 11, 001282" (o 2º número, com 4 dígitos, é o CÓDIGO DA CIDADE; o 3º número é a ETAPA; o último é o LIVRO com 6 dígitos) e à direita "0/232" (o número depois da barra é a QUANTIDADE de leituras). Embaixo vem o endereço, depois "Limite: dd/mm/aaaa" e a distância em Km. Leia TODOS os livros que aparecem inteiros na foto, na ordem. Responda só JSON: {"livros":[{"cod":"0200","etapa":11,"livro":"001282","qtd":232,"end":"R DONA MARIA JOAQUINA RODRIGUES, 100, JD PAULISTA, TATUI, SP","lim":"16/10/2026","km":"5,18"}]}. Se não tiver livro, {"livros":[]}.';
 const IA_ROTEIRO='Esta é uma foto da aba "Roteiro" de um PDA de leitura de energia. Cada linha é como "( 41 - - ) R DONA MARIA JOAQUINA RODRIG.." . Leia todas as linhas na ordem, de cima pra baixo, e devolva só o nome da rua (com o tipo: R, AV, TV, PC, AL, EST, ROD...), em MAIÚSCULAS, exatamente como está escrito, SEM o número entre parênteses e sem os ".." do final. Ignore linhas cortadas pela metade na borda da tela. Pode repetir rua se ela aparece mais de uma vez. Responda só JSON: {"ruas":["R DONA MARIA JOAQUINA RODRIG","R LIONS CLUB DE TATUI"]}.';
 const IA_RESUMO2='Foto (com reflexo) da tela "Resumo por Mensagem" de um PDA de leitura de energia. Procure estas linhas pelo código e leia a "Quantidade:" logo abaixo de cada uma: 000 LEITURA NORMAL, 001 AVARIA, 002 IMPEDIMENTO DE LEITURA, 004 TROCA DE EQUIPAMENTO, 009 UC DESLIGADA EM CAMPO, 011 LEITURA ACIMA DO ESPERADO, 012 LEITURA ABAIXO DO ESPERADO, 013 VIRADA DE MEDIDOR, 041 CAES SOLTOS, 081 INATIVO LIGADO, 082 INATIVO DESLIGADO, 999 DEVOLUCAO DE LIVRO INCOMPLETO (só se a linha começar com 999; "MED - ANL - MED INCOMPLETO" NÃO é 999).  MUITO IMPORTANTE: a PRIMEIRA linha da lista é SEMPRE 000 LEITURA NORMAL (a que tem a maior quantidade). Se no topo aparecer só uma "Quantidade:" sem o código ou o nome (cortado, apagado pelo reflexo ou fora da foto), essa quantidade é da 000 LEITURA NORMAL: devolva cod "000" com ela. Responda só JSON com os números (0 se a linha não existir): {"q000":314,"q001":0,"q002":3,"q004":0,"q009":3,"q011":13,"q012":9,"q013":1,"q041":0,"q081":0,"q082":43,"q999":0}.';
 // aceita a resposta da IA mesmo se ela vier com outros nomes de campo
@@ -3540,7 +3551,7 @@ function pdaResumo(){
   const q=itens.reduce((t,x)=>t+qBob(x.livro,+x.qtd||0),0),qp=itens.filter(x=>predios[x.livro]).reduce((t,x)=>t+(+x.qtd||0),0);
   const f=document.createElement("div");f.className="modal-fundo obs-fundo";
   f.innerHTML=`<div class="modal obs-modal"><h3>📷 Li ${itens.length} livro(s)${et?" da Etapa "+p2(et):""}</h3><div class="hint">${pdaFotos>1?pdaFotos+" fotos somadas · ":""}livro repetido entre as fotos entra uma vez só</div>
-  <div class="pda-res">${itens.map(x=>`<div>• <b>${esc(x.livro)}</b> — ${x.qtd}${predios[x.livro]?" 🏢":""} <small>(Etapa ${p2(x.etapa)})</small></div>`).join("")}</div>
+  <div class="pda-res">${itens.map(x=>`<div>• <b>${esc(x.livro)}</b> — ${x.qtd}${predios[x.livro]?" 🏢":""} <small>(Etapa ${p2(x.etapa)}${cidadePorCod(x.cod)?" · "+cidadePorCod(x.cod):""})</small></div>`).join("")}</div>
   ${q||qp?`<div class="pda-tot">Total: <b>${(q+qp).toLocaleString("pt-BR")}</b> leituras · ${q?txtBob(q)+" (cabem "+bobinas(q)*porBobina+")":"🧾 sem bobina"}</div>`:""}
   <div class="obs-bts"><button type="button" class="m">➕ Mais uma foto</button><button type="button" class="o">✔ Preencher</button></div><button type="button" class="c hl-canc">Cancelar</button></div>`;
   document.body.appendChild(f);
@@ -3556,7 +3567,7 @@ $("pdaArq").onchange=async e=>{
     for(fi=0;fi<files.length;fi++){
       let itens=[];
       if(iaChave){b.textContent="🤖 "+(files.length>1?"Foto "+(fi+1)+"/"+files.length+" · ":"")+"Lendo com IA...";
-        try{const j=await iaLer(files[fi],IA_CAIXA);itens=((j&&j.livros)||[]).map(x=>({livro:String(x.livro||"").replace(/\D/g,"").padStart(6,"0"),etapa:+x.etapa,qtd:+x.qtd,end:String(x.end||"").toUpperCase().replace(/\s+/g," ").trim(),lim:String(x.lim||""),km:String(x.km||"").replace(".",",")})).filter(x=>x.qtd>0&&x.etapa>=1&&x.etapa<=18&&/^\d{6}$/.test(x.livro))}catch(err){iaFalhou(err)}}
+        try{const j=await iaLer(files[fi],IA_CAIXA);itens=((j&&j.livros)||[]).map(x=>({livro:String(x.livro||"").replace(/\D/g,"").padStart(6,"0"),etapa:+x.etapa,cod:String(x.cod||"").replace(/\D/g,"").padStart(4,"0"),qtd:+x.qtd,end:String(x.end||"").toUpperCase().replace(/\s+/g," ").trim(),lim:String(x.lim||""),km:String(x.km||"").replace(".",",")})).filter(x=>x.qtd>0&&x.etapa>=1&&x.etapa<=18&&/^\d{6}$/.test(x.livro))}catch(err){iaFalhou(err)}}
       if(!itens.length){
         const img=await lerImg(files[fi]),wk=await leitor();
         const maxL=Math.floor(Math.sqrt(15e6*img.width/img.height));
