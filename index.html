@@ -698,7 +698,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .num-chave{display:inline-block;margin-left:3px;font-size:15px;vertical-align:middle;cursor:pointer}
 .ed-chaves{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ed-chaves .chave-tag{margin:0;border-style:solid;font:inherit;font-size:12px;font-weight:800}
 .ch-add{height:32px;border:1px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:0 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}</style>
+#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle de Leituras">
@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.55</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.56</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -1145,11 +1145,11 @@ function editarImp(x){const f=document.createElement("div");f.className="modal-f
 const FLAGX='<span class="flag-x">🚩</span>';
 function livroDigitado(){const i=document.querySelector("#livroRows .r-livro");return i?i.value.trim():""}
 function agoraHM(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
-function baseLivros(){let q=0,d=0,n=0,melhor=0;registros.forEach(r=>{const du=duracao(r);if(!du||r.releitura||!r.qtd)return;q+=r.qtd;d+=du;n++;melhor=Math.max(melhor,porHora(r.qtd,du))});return{media:porHora(q,d),n,melhor}}
+function baseLivros(){let q=0,d=0,n=0,melhor=0;registros.forEach(r=>{const du=duracao(r);if(!du||r.releitura||!r.qtd||r.est)return;q+=r.qtd;d+=du;n++;melhor=Math.max(melhor,porHora(r.qtd,du))});return{media:porHora(q,d),n,melhor}}
 function tagHoraLivro(r){const cr=cronoDoRec(r.id);
   if(cr)return ` <span class="hr-tag hr-run${cr.run?"":" p"}" onclick="horaLivro('${r.id}')">${cr.run?"⏱️ contando":"⏸️ pausado"} · desde ${hmDe(cronoIni(cr))} · ${fmtDur(cronoMin(cr))}${(cr.imp||[]).length?" · 🚫 "+cr.imp.length:""}</span>`;
   if(!r.ini&&!r.fim)return"";const du=duracao(r),ph=porHora(r.qtd,du),b=baseLivros();
-  let t=`⏱️ ${r.ini||"--:--"} → ${r.fim||"--:--"}`;if(du)t+=` · ${fmtDur(du)}${r.pausa?" ⏸":""}`;if(ph)t+=` · ⚡ <b>${ph}</b>/h`;
+  let t=`⏱️${r.est?" ~":""} ${r.ini||"--:--"} → ${r.fim||"--:--"}`;if(du)t+=` · ${fmtDur(du)}${r.pausa?" ⏸":""}`;if(ph)t+=` · ⚡ <b>${ph}</b>/h`;
   if(ph&&b.n>1&&b.media)t+=ph>b.media?' <span style="color:#15803d">▲</span>':ph<b.media?' <span style="color:#b45309">▼</span>':"";
   const ant=somaMes(r.data.slice(0,7),-1),pa=ph&&registros.find(x=>x.livro===r.livro&&!x.releitura&&x.data.startsWith(ant)&&duracao(x));
   let cmp="";if(pa){const pp=porHora(pa.qtd,duracao(pa));cmp=`<br><span class="hr-cmp">📅 ${nomeMes(ant).slice(0,1).toUpperCase()+nomeMes(ant).slice(1,3)}: ${pp}/h em ${fmtDur(duracao(pa))} · ${ph>pp?'<b style="color:#15803d">▲ mais rápido</b>':ph<pp?'<b style="color:#b45309">▼ mais devagar</b>':"= igual"}</span>`}
@@ -1658,7 +1658,7 @@ function abrirComparacao(m){
 // ---------- 🏆 Ranking: mês que mais leu e que menos leu ----------
 function abrirRankHora(mAtual,deRanking){
   const box=$("cartaoComp"),q={},d={},n={},top={};
-  registros.forEach(r=>{const du=duracao(r);if(!du||r.releitura||!r.qtd)return;const m=r.data.slice(0,7);q[m]=(q[m]||0)+r.qtd;d[m]=(d[m]||0)+du;n[m]=(n[m]||0)+1;const ph=porHora(r.qtd,du);if(!top[m]||ph>top[m].ph)top[m]={ph,l:r.livro}});
+  registros.forEach(r=>{const du=duracao(r);if(!du||r.releitura||!r.qtd)return;const m=r.data.slice(0,7);q[m]=(q[m]||0)+r.qtd;d[m]=(d[m]||0)+du;n[m]=(n[m]||0)+1;const ph=porHora(r.qtd,du);if(!r.est&&(!top[m]||ph>top[m].ph))top[m]={ph,l:r.livro}});
   const ph=m=>porHora(q[m],d[m]),ms=Object.keys(q).sort((a,b)=>ph(b)-ph(a)),max=ms.length?ph(ms[0]):1,med=["🥇","🥈","🥉"];
   box.innerHTML=`<b class="comp-tit">⚡ Ranking por hora</b>`+(ms.length?ms.map((m,k)=>{const fim=k===ms.length-1&&ms.length>3;
       return `<div class="rank-l${m===mAtual?" atual":""}"><span class="rk-m">${med[k]||(fim?"🔻":"")}</span><div class="rk-tx"><b>${nomeMes(m).replace(/^./,c=>c.toUpperCase())}${m===mAtual?" · este mês":""}</b><small>${n[m]} livro(s) cronometrado(s) · ${fmtDur(d[m])} · 🏆 livro ${esc(top[m].l)} com ${top[m].ph}/h</small><i style="width:${Math.max(4,Math.round(ph(m)/max*100))}%"></i></div><b class="rk-n">${ph(m)}/h</b></div>`}).join("")+
@@ -1993,14 +1993,15 @@ function render(){atualizarNomes();
   // ⏱️ hora que começou / terminou a etapa + leituras por hora
   {const hb=$("horaEtapa"),k=m+"|"+etapa,v=horas[k]||{},q=leitEtapa(m,etapa),dE=diaDaEtapa(m,etapa);
    const mostra=!filtroRel&&!filtroCidade&&(q>0||dE===hoje()||v.ini||v.fim);hb.hidden=!mostra;
-   const el=etapaLivros(m,etapa);
-   if(mostra){const du=el.n?el.min:duracao(v),ph=el.n?porHora(el.q,el.min):porHora(q,du),b=baseHoras();
+   const el=etapaLivros(m,etapa),estN=registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.est).length;
+   if(mostra){const du=el.n&&!estN?el.min:duracao(v),ph=el.n&&!estN?porHora(el.q,el.min):porHora(q,du),b=baseHoras();
      let base="";if(b.media){base=`📊 Sua base: <b>${b.media}</b> leituras/hora`+(b.n>1?` · média de ${b.n} etapas`:"")+(b.melhor>b.media?` · 🏆 melhor ${b.melhor}/h`:"");
        if(ph&&b.n>1)base+=ph>b.media?` · <span style="color:#15803d">▲ acima da base</span>`:ph<b.media?` · <span style="color:#b45309">▼ abaixo da base</span>`:" · = na base"}
      const ea=etapaLivros(somaMes(m,-1),etapa),metaE=ea.n?`<div class="hr-base">🎯 Mês passado esta etapa: <b>${fmtDur(ea.min)}</b> trabalhadas · ${porHora(ea.q,ea.min)}/h${el.n?(el.min<ea.min?' · <span style="color:#15803d">▲ mais rápido</span>':el.min>ea.min?' · <span style="color:#b45309">▼ mais devagar</span>':""):""}</div>`:"";
-     if(el.n){hb.innerHTML=`<div class="hr-et"><div class="hr-res">⏳ ${el.ini} → ${el.fim} · <b>${fmtDur(el.min)}</b> trabalhadas · ⚡ <b>${ph}</b> leituras/hora</div><div class="hr-base">pelos livros com ⏱️ · pausa não conta${q>el.q?" · tem livro sem horário":""}</div>`+metaE+(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`}else{
+     if(el.n&&!estN){hb.innerHTML=`<div class="hr-et"><div class="hr-res">⏳ ${el.ini} → ${el.fim} · <b>${fmtDur(el.min)}</b> trabalhadas · ⚡ <b>${ph}</b> leituras/hora</div><div class="hr-base">pelos livros com ⏱️ · pausa não conta${q>el.q?" · tem livro sem horário":""}</div>`+metaE+(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`}else{
      hb.innerHTML=`<div class="hr-et"><div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label>${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`}</div>`
-       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
+       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${estN?` <small>(~ dividido entre ${estN} livro${estN>1?"s":""})</small>`:""}${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
+       +(v.ini&&v.fim?`<label class="hr-div"><input type="checkbox" id="hrDiv"${dividirHoras()?" checked":""}> ~ dividir o tempo entre os livros</label>`:"")
        +(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`;
      }
      recolherHora(hb);
@@ -2008,11 +2009,41 @@ function render(){atualizarNomes();
      const grava=()=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf};else delete horas[k];salvarHoras();render()};
      $("hrIni").onchange=grava;$("hrFim").onchange=grava;
      const ag=$("hrAgora");if(ag)ag.onclick=()=>{const d=new Date(),h=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!$("hrIni").value)$("hrIni").value=h;else $("hrFim").value=h;grava()};
-     const lp=$("hrLimpa");if(lp)lp.onclick=()=>{if(confirm("Apagar a hora de começo e fim da Etapa "+p2(etapa)+"?")){delete horas[k];salvarHoras();render()}};
+     const dv=$("hrDiv");if(dv)dv.onchange=()=>{try{localStorage.setItem(DIVKEY,dv.checked?"1":"0")}catch(e){}ratearEtapas(true);render()};
+      const lp=$("hrLimpa");if(lp)lp.onclick=()=>{if(confirm("Apagar a hora de começo e fim da Etapa "+p2(etapa)+"?")){delete horas[k];salvarHoras();render()}};
    }}}
   desenharCrono();desenharGuardDot();pintarEtapas();atualizarChip();atualizarPendentes();atualizarBannerCal();
   {const cp=[];/* faixa "Voltar pra confirmar" desligada: o aviso fica só na bolinha laranja do 📝 */$("confFaixa").innerHTML=cp.slice(0,4).map(x=>`<button type="button" class="voltar-lista" onclick="abrirConf('${x.r.id}')">📍 Voltar pra confirmar: livro ${esc(x.r.livro)} · Etapa ${p2(x.r.etapa)}</button>`).join("")}
 }
+// ⏱️ Dividir o tempo da etapa (só início e fim) entre os livros, pelo histórico: o que cada livro levou da última vez que foi cronometrado de verdade
+const DIVKEY=KEY+"_dividir_horas";
+function dividirHoras(){try{return localStorage.getItem(DIVKEY)!=="0"}catch(e){return true}}
+function minHM(x){x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+function ordemId(a,b){const x=+a.id,y=+b.id;return(isFinite(x)&&isFinite(y)&&x!==y)?x-y:String(a.id).localeCompare(String(b.id))}
+function ratearEtapas(todos){
+  const on=dividirHoras(),mm=mes(),mp=somaMes(mm,-1);let mudou=false;
+  const ehEst=x=>!!x.est&&x.est===(x.ini+"|"+x.fim);
+  // horário que você mexeu à mão num livro estimado vira horário de verdade
+  registros.forEach(r=>{if(r.est&&!ehEst(r)){delete r.est;mudou=true}});
+  let Q=0,D=0;registros.forEach(x=>{if(!x.releitura&&x.qtd&&duracao(x)&&!x.est){Q+=x.qtd;D+=duracao(x)}});const media=D?Q/D:0;
+  const taxa=r=>{let u=null;registros.forEach(x=>{if(x.id!==r.id&&!x.releitura&&x.qtd&&!x.est&&duracao(x)&&mesmoLivro(x.livro,r.livro)&&x.data<r.data&&(!u||x.data>u.data))u=x});return u?u.qtd/duracao(u):0};
+  const limpa=r=>{delete r.ini;delete r.fim;delete r.min;delete r.est;mudou=true};
+  // estimativa sem horário da etapa (ou com a opção desligada) some
+  registros.forEach(r=>{if(!r.est)return;const v=horas[r.data.slice(0,7)+"|"+r.etapa];if(!on||!v||!v.ini||!v.fim)limpa(r)});
+  if(on)Object.keys(horas).forEach(k=>{const[m,n]=k.split("|"),v=horas[k];if(!v||!v.ini||!v.fim)return;if(!todos&&m!==mm&&m!==mp)return;
+    const livros=registros.filter(r=>r.etapa===+n&&r.data.startsWith(m)&&!r.releitura&&r.qtd).sort(ordemId);
+    const est=livros.filter(r=>r.est||!duracao(r)),reais=livros.filter(r=>!(r.est||!duracao(r)));
+    const W=duracao(v),R=W-reais.reduce((t,r)=>t+duracao(r),0);
+    if(!est.length)return;
+    if(!W||R<=0){est.forEach(r=>{if(r.est)limpa(r)});return}
+    const S0=minDe(v.ini);let S=minDe(v.fim)-S0;if(S<0)S+=1440;
+    const pesos=est.map(r=>{const t=taxa(r)||media;return t?r.qtd/t:r.qtd}),tot=pesos.reduce((a,b)=>a+b,0)||1,span=S*R/W;let acc=0;
+    est.forEach((r,i)=>{const sh=pesos[i]/tot,ini=minHM(S0+span*acc),fim=minHM(S0+span*(acc+sh)),min=Math.round(R*sh);acc+=sh;
+      if(r.ini!==ini||r.fim!==fim||r.min!==min||r.est!==ini+"|"+fim){r.ini=ini;r.fim=fim;r.min=min;r.est=ini+"|"+fim;delete r.trechos;delete r.pausa;mudou=true}});
+  });
+  if(mudou)try{localStorage.setItem(KEY,JSON.stringify(registros))}catch(e){}
+}
+{const _render=render;render=function(){try{ratearEtapas()}catch(e){}return _render.apply(this,arguments)}}
 function atualizarChip(){
   // Fala da data escolhida lá em cima (se for hoje, escreve "Hoje")
   const h=$("data").value||hoje(),e=etapaDoDia(h),c=$("calChip");
@@ -3260,7 +3291,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.55";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.56";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
