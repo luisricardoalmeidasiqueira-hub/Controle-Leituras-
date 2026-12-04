@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.58</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.59</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -2006,9 +2006,12 @@ function render(){atualizarNomes();
      }
      recolherHora(hb);
      if($("hrIni")){
-     const grava=()=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf};else delete horas[k];salvarHoras();render()};
-     $("hrIni").onchange=grava;$("hrFim").onchange=grava;
-     const ag=$("hrAgora");if(ag)ag.onclick=()=>{const d=new Date(),h=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!$("hrIni").value)$("hrIni").value=h;else $("hrFim").value=h;grava()};
+     let pend=false;
+     const grava=agora=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf};else delete horas[k];salvarHoras();
+       if(agora===true){pend=false;render()}else{pend=true;setTimeout(()=>{if(pend&&!hb.contains(document.activeElement)){pend=false;render()}},1500)}};
+     $("hrIni").onchange=()=>grava();$("hrFim").onchange=()=>grava();
+     ["hrIni","hrFim"].forEach(id=>{$(id).onblur=()=>{if(pend){pend=false;setTimeout(render,60)}}});
+     const ag=$("hrAgora");if(ag)ag.onclick=()=>{const d=new Date(),h=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!$("hrIni").value)$("hrIni").value=h;else $("hrFim").value=h;grava(true)};
      const dv=$("hrDiv");if(dv)dv.onchange=()=>{try{localStorage.setItem(DIVKEY,dv.checked?"1":"0")}catch(e){}ratearEtapas(true);render()};
       const lp=$("hrLimpa");if(lp)lp.onclick=()=>{if(confirm("Apagar a hora de começo e fim da Etapa "+p2(etapa)+"?")){delete horas[k];salvarHoras();render()}};
    }}}
@@ -2053,6 +2056,10 @@ try{if(!localStorage.getItem(KEY+"_fix_nossas")){let n=0;registros.forEach(r=>{i
 try{if(!localStorage.getItem(KEY+"_fix_cal_dez26")){const o=JSON.parse(localStorage.getItem(CALKEY)||"{}");if(o["2026-12"]){delete o["2026-12"];localStorage.setItem(CALKEY,JSON.stringify(o))}
   calApagados=calApagados.filter(m=>m!=="2026-12");localStorage.setItem(CALDELKEY,JSON.stringify(calApagados));cal["2026-12"]=CAL_PADRAO["2026-12"].map(d=>"2026-12-"+p2(d));
   prov.delete("2026-12");editados.delete("2026-12");localStorage.setItem(PROVKEY,JSON.stringify([...prov]));localStorage.setItem(PROVKEY+"_editados",JSON.stringify([...editados]));localStorage.setItem(KEY+"_fix_cal_dez26","1")}}catch(e){}
+// 📅 Janeiro/2027: a leitura começa em 05/01/27 (o que a empresa passou); as outras etapas seguem nos próximos dias úteis (provisório, amarelo, até o calendário oficial)
+try{if(!localStorage.getItem(KEY+"_fix_cal_jan27")){const m="2027-01";
+  if(!cal[m]||(prov.has(m)&&!editados.has(m))){cal[m]=["2027-01-05"];ajustarSeguintes(m,0);prov.add(m);editados.add(m);salvarCal();salvarProv();completarProvisorio(m)}
+  localStorage.setItem(KEY+"_fix_cal_jan27","1")}}catch(e){}
 {const _render=render;render=function(){try{ratearEtapas()}catch(e){}return _render.apply(this,arguments)}}
 function atualizarChip(){
   // Fala da data escolhida lá em cima (se for hoje, escreve "Hoje")
@@ -3301,7 +3308,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.58";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.59";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3855,12 +3862,12 @@ function resumo(){
   let span=0;if(ini&&fim){span=minDe(fim)-minDe(ini);if(span<0)span+=1440}
   const it=interv[d]||0,total=span?Math.max(0,span-it):minLiv;
   const todas=rs.reduce((t,r)=>t+r.qtd,0),vel=minQ&&q?porHora(q,minQ):0,velTxt=vel?` · ⚡ <b>${vel}</b> leituras/hora`:"";
-  const aberto=cronos.length,dl=d===hoje()?"Hoje":d.slice(8)+"/"+d.slice(5,7);
+  const aberto=cronos.length,dl=d===hoje()?"Hoje":d.slice(8)+"/"+d.slice(5,7),estDia=rs.filter(r=>r.est).length,autoFech=estDia>0&&!sem.length&&!aberto;
   const btInt=`<button type="button" class="hr2-b" data-a="int" aria-label="Intervalo">☕${it?" "+fmtDur(it):""}</button>`;
   barra.hidden=false;
-  if(fechado[d]===rs.length&&!aberto&&itens.length){
+  if((fechado[d]===rs.length||autoFech)&&!aberto&&itens.length){
     barra.className="hr2-dia ok";
-    barra.innerHTML=`<span class="hr2-txt">🏁 ${dl} encerrado: <b>${fmtDur(total)}</b> trabalhadas${velTxt}<small>${ini||"--:--"} → ${fim||"--:--"}${it?" · intervalo "+fmtDur(it):""} · nos livros ${fmtDur(minLiv)} · ${rs.length} livro(s) · ${rs.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras</small></span>${btInt}<button type="button" class="hr2-b" data-a="reabrir">↩</button>`;
+    barra.innerHTML=`<span class="hr2-txt">🏁 ${dl} encerrado: <b>${fmtDur(total)}</b> trabalhadas${velTxt}<small>${ini||"--:--"} → ${fim||"--:--"}${it?" · intervalo "+fmtDur(it):""} · nos livros ${fmtDur(minLiv)} · ${rs.length} livro(s) · ${rs.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras${estDia?" · ~ pelo horário da etapa":""}</small></span>${btInt}${fechado[d]===rs.length?`<button type="button" class="hr2-b" data-a="reabrir">↩</button>`:""}`;
   }else{
     barra.className="hr2-dia";
     barra.innerHTML=`<span class="hr2-txt">⏱️ ${dl}: <b>${fmtDur(total)}</b> trabalhadas até agora${velTxt}<small>${ini?"desde "+ini+" até o último livro"+(it?" · intervalo "+fmtDur(it):"")+" · ":""}${sem.length?sem.length+" livro(s) sem horário · ":""}${aberto?"cronômetro aberto ("+aberto+") · ":""}toque em Encerrar quando acabar</small></span>${btInt}<button type="button" class="hr2-b hr2-go" data-a="fechar">🏁 Encerrar</button>`;
