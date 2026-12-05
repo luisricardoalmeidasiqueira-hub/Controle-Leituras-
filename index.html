@@ -698,7 +698,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .num-chave{display:inline-block;margin-left:3px;font-size:15px;vertical-align:middle;cursor:pointer}
 .ed-chaves{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ed-chaves .chave-tag{margin:0;border-style:solid;font:inherit;font-size:12px;font-weight:800}
 .ch-add{height:32px;border:1px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:0 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}</style>
+#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}.hr-lin input[type=time]{height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:normal}.hr-lin input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}.hr-lin input::-webkit-datetime-edit{padding:0;display:flex;align-items:center;justify-content:center}.hr-lin button{height:40px}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle de Leituras">
@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.59</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.60</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -3308,7 +3308,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.59";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.60";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
