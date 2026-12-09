@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.61</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.64</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -1253,7 +1253,7 @@ function minutosUniao(rs){const iv=[];rs.forEach(r=>{(r.pausa&&r.trechos&&r.trec
 function etapaLivros(m,e){const t=registros.filter(r=>r.etapa===e&&r.data.startsWith(m)&&!r.releitura&&duracao(r));if(!t.length)return{n:0};
   return{n:t.length,min:minutosUniao(t)||t.reduce((a,r)=>a+duracao(r),0),q:t.reduce((a,r)=>a+r.qtd,0),ini:t.map(r=>r.ini).sort()[0],fim:t.map(r=>r.fim).sort().slice(-1)[0]}}
 function baseHoras(){let q=0,d=0,melhor=0,n=0;const ks=new Set(Object.keys(horas));registros.forEach(r=>{if(!r.releitura&&duracao(r))ks.add(r.data.slice(0,7)+"|"+r.etapa)});
-  for(const k of ks){const[m,e]=k.split("|"),el=etapaLivros(m,+e);let l,du;if(el.n){l=el.q;du=el.min}else{du=duracao(horas[k]);l=leitEtapa(m,+e)}if(!du||!l)continue;q+=l;d+=du;n++;melhor=Math.max(melhor,porHora(l,du))}return{media:porHora(q,d),melhor,n}}
+  for(const k of ks){const[m,e]=k.split("|"),el=etapaLivros(m,+e),hv=horas[k];let l,du;if(hv&&hv.d&&duracao(hv)&&registros.some(r=>r.etapa===+e&&r.data.startsWith(m)&&!r.releitura&&r.qtd&&!livrosDoHorario(m,e,hv).includes(r))){du=duracao(hv);l=livrosDoHorario(m,e,hv).reduce((a,r)=>a+r.qtd,0)}else if(el.n){l=el.q;du=el.min}else{du=duracao(horas[k]);l=leitEtapa(m,+e)}if(!du||!l)continue;q+=l;d+=du;n++;melhor=Math.max(melhor,porHora(l,du))}return{media:porHora(q,d),melhor,n}}
 // 🎯 quanto o mesmo livro levou no mês passado
 function metaLivro(livro,m){if(!livro)return 0;const ant=somaMes(m,-1),r=registros.find(x=>x.livro===livro&&!x.releitura&&x.data.startsWith(ant)&&duracao(x));return r?duracao(r):0}
 function txtMeta(x){const mt=metaLivro(x.livro,mes());if(!mt)return"";const el=cronoMin(x),fa=mt-el;
@@ -1991,7 +1991,7 @@ function render(){atualizarNomes();
        salvarNaoFiz();render()});
    }}
   // ⏱️ hora que começou / terminou a etapa + leituras por hora
-  {const hb=$("horaEtapa"),k=m+"|"+etapa,v=horas[k]||{},q=leitEtapa(m,etapa),dE=diaDaEtapa(m,etapa);
+  {const hb=$("horaEtapa"),k=m+"|"+etapa,v=horas[k]||{},incH=v.d?livrosDoHorario(m,etapa,v):null,outrosDias=!!incH&&incH.length<registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.qtd).length,atrasados=incH?incH.filter(r=>r.data!==v.d).length:0,q=incH&&outrosDias?incH.reduce((a,r)=>a+r.qtd,0):leitEtapa(m,etapa),dE=diaDaEtapa(m,etapa);
    const mostra=!filtroRel&&!filtroCidade&&(q>0||dE===hoje()||v.ini||v.fim);hb.hidden=!mostra;
    const el=etapaLivros(m,etapa),estN=registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.est).length;
    if(mostra){const du=el.n&&!estN?el.min:duracao(v),ph=el.n&&!estN?porHora(el.q,el.min):porHora(q,du),b=baseHoras();
@@ -2000,14 +2000,14 @@ function render(){atualizarNomes();
      const ea=etapaLivros(somaMes(m,-1),etapa),metaE=ea.n?`<div class="hr-base">🎯 Mês passado esta etapa: <b>${fmtDur(ea.min)}</b> trabalhadas · ${porHora(ea.q,ea.min)}/h${el.n?(el.min<ea.min?' · <span style="color:#15803d">▲ mais rápido</span>':el.min>ea.min?' · <span style="color:#b45309">▼ mais devagar</span>':""):""}</div>`:"";
      if(el.n&&!estN){hb.innerHTML=`<div class="hr-et"><div class="hr-res">⏳ ${el.ini} → ${el.fim} · <b>${fmtDur(el.min)}</b> trabalhadas · ⚡ <b>${ph}</b> leituras/hora</div><div class="hr-base">pelos livros com ⏱️ · pausa não conta${q>el.q?" · tem livro sem horário":""}</div>`+metaE+(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`}else{
      hb.innerHTML=`<div class="hr-et"><div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label>${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`}</div>`
-       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${estN?` <small>(~ dividido entre ${estN} livro${estN>1?"s":""})</small>`:""}${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
+       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${estN?` <small>(~ dividido entre ${estN} livro${estN>1?"s":""}${atrasados?", com "+atrasados+" atrasado"+(atrasados>1?"s":""):""}${outrosDias&&!atrasados?" de "+(v.d===hoje()?"hoje":v.d.slice(8)+"/"+v.d.slice(5,7)):""})</small>`:""}${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
        +(v.ini&&v.fim?`<label class="hr-div"><input type="checkbox" id="hrDiv"${dividirHoras()?" checked":""}> ~ dividir o tempo entre os livros</label>`:"")
        +(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`;
      }
      recolherHora(hb);
      if($("hrIni")){
      let pend=false;
-     const grava=agora=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf};else delete horas[k];salvarHoras();
+     const grava=agora=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf,d:$("data").value||hoje(),t:Date.now()};else delete horas[k];salvarHoras();
        if(agora===true){pend=false;render()}else{pend=true;setTimeout(()=>{if(pend&&!hb.contains(document.activeElement)){pend=false;render()}},1500)}};
      $("hrIni").onchange=()=>grava();$("hrFim").onchange=()=>grava();
      ["hrIni","hrFim"].forEach(id=>{$(id).onblur=()=>{if(pend){pend=false;setTimeout(render,60)}}});
@@ -2023,6 +2023,10 @@ const DIVKEY=KEY+"_dividir_horas";
 function dividirHoras(){try{return localStorage.getItem(DIVKEY)!=="0"}catch(e){return true}}
 function minHM(x){x=((Math.round(x)%1440)+1440)%1440;return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
 function ordemId(a,b){const x=+a.id,y=+b.id;return(isFinite(x)&&isFinite(y)&&x!==y)?x-y:String(a.id).localeCompare(String(b.id))}
+// 📚 livros que fazem parte do horário da etapa: os do dia do horário + os atrasados que foram lançados (e feitos) no mesmo dia em que o horário foi marcado
+function criadoNoDia(r,t){const i=Math.floor(+r.id);return isFinite(i)&&i>1e12&&new Date(i).toDateString()===new Date(t).toDateString()}
+function livrosDoHorario(m,n,v){const tds=registros.filter(r=>r.etapa===+n&&r.data.startsWith(m)&&!r.releitura&&r.qtd);if(!v||!v.d)return tds;
+  const t=v.t||Date.now();return tds.filter(r=>r.data===v.d||(r.data<v.d&&criadoNoDia(r,t)))}
 function ratearEtapas(todos){
   const on=dividirHoras(),mm=mes(),mp=somaMes(mm,-1);let mudou=false;
   const ehEst=x=>!!x.est&&x.est===(x.ini+"|"+x.fim);
@@ -2034,7 +2038,14 @@ function ratearEtapas(todos){
   // estimativa sem horário da etapa (ou com a opção desligada) some
   registros.forEach(r=>{if(!r.est)return;const v=horas[r.data.slice(0,7)+"|"+r.etapa];if(!on||!v||!v.ini||!v.fim)limpa(r)});
   if(on)Object.keys(horas).forEach(k=>{const[m,n]=k.split("|"),v=horas[k];if(!v||!v.ini||!v.fim)return;if(!todos&&m!==mm&&m!==mp)return;
-    const livros=registros.filter(r=>r.etapa===+n&&r.data.startsWith(m)&&!r.releitura&&r.qtd).sort(ordemId);
+    const tds=registros.filter(r=>r.etapa===+n&&r.data.startsWith(m)&&!r.releitura&&r.qtd),dias=[...new Set(tds.map(r=>r.data))].sort();
+    // o horário vale pro dia em que foi marcado; se não tem o dia guardado e a etapa só tem um dia, é esse; senão, o último dia
+    const diaV=v.d||dias[dias.length-1];
+    if(!v.d&&diaV){v.d=diaV;v.t=Math.max(0,...tds.filter(r=>r.data===diaV).map(r=>Math.floor(+r.id)||0))||Date.now();salvarHoras()}
+    const inc=livrosDoHorario(m,n,v);
+    // estimativa de livro que ficou de fora (outro dia, já feito) some: aquele dia já tem o seu horário
+    tds.forEach(r=>{if(!inc.includes(r)&&r.est)limpa(r)});
+    const livros=inc.slice().sort(ordemId);
     const est=livros.filter(r=>r.est||!duracao(r)),reais=livros.filter(r=>!(r.est||!duracao(r)));
     const W=duracao(v),R=W-reais.reduce((t,r)=>t+duracao(r),0);
     if(!est.length)return;
@@ -2225,8 +2236,15 @@ function executado(r){if(!r||r.releitura)return false;return !!(r.fim||r.feitas|
 function pesoLiv(r){return (r.fim?2:0)+(r.res||r.feitas?2:0)+(r.nl?1:0)+(r.ina?1:0)+(r.pda?1:0)}
 // lançado em dobro: dá pra apagar a cópia que tem menos coisa (a que tem tempo/Resumo fica)
 function duplicado(r){return registros.some(x=>x!==r&&!x.releitura&&x.livro===r.livro&&x.data===r.data&&x.etapa===r.etapa&&pesoLiv(x)>=pesoLiv(r))}
-function del(id){const r0=registros.find(r=>String(r.id)===String(id));if(r0&&executado(r0)&&!duplicado(r0))return alert("🔒 O livro "+r0.livro+" já foi executado ("+fmt(r0.data).slice(0,5)+").\n\nLivro executado não pode ser excluído.\nSe algo foi lançado errado, use ✏️ Editar.");
-  if(confirm("Mandar este livro pra lixeira?\n\nDá pra recuperar depois em ☰ → 🗑️ Lixeira.")){const rs=registros.filter(r=>String(r.id)===String(id));guardarDesfazer(rs);paraLixeira(rs);registros=registros.filter(r=>String(r.id)!==String(id));localStorage.setItem(KEY,JSON.stringify(registros));render()}}
+// livro lançado mas não feito: sem horário de verdade, sem leituras feitas, sem não lidos, sem cronômetro
+function temProvaDeExecucao(r){return !!((r.fim&&!r.est)||r.feitas||r.res||r.nl||r.ina||cronoDoRec(r.id))}
+function del(id){const r0=registros.find(r=>String(r.id)===String(id));let pulaConf=false;
+  if(r0&&executado(r0)&&!duplicado(r0)){
+    const dias=Math.round((new Date(hoje())-new Date(r0.data))/864e5);
+    if(temProvaDeExecucao(r0)||dias>7)return alert("🔒 O livro "+r0.livro+" já foi executado ("+fmt(r0.data).slice(0,5)+").\n\nLivro executado não pode ser excluído.\nSe algo foi lançado errado, use ✏️ Editar.");
+    if(!confirm("📕 O livro "+r0.livro+" foi lançado em "+fmt(r0.data).slice(0,5)+", mas não tem leitura feita registrada (sem horário, sem leituras feitas).\n\nSe você NÃO fez esse livro (passou pra outra pessoa ou devolveu), posso tirar ele do app.\n\nVai pra 🗑️ Lixeira e dá pra recuperar. Tirar o livro?"))return;
+    pulaConf=true}
+  if(pulaConf||confirm("Mandar este livro pra lixeira?\n\nDá pra recuperar depois em ☰ → 🗑️ Lixeira.")){const rs=registros.filter(r=>String(r.id)===String(id));guardarDesfazer(rs);paraLixeira(rs);registros=registros.filter(r=>String(r.id)!==String(id));localStorage.setItem(KEY,JSON.stringify(registros));render()}}
 
 // ---------- Editar registro ----------
 let editId=null;
@@ -3309,7 +3327,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.61";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.64";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
