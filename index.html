@@ -727,6 +727,8 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .sf-bts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
 .sf-bts button{height:40px;border:0;border-radius:9px;font-weight:800;font-size:12px;background:#f3f4f6;color:#374151;cursor:pointer}
 .sf-bts button.on{outline:2px solid #2563eb;background:#dbeafe}
+.cal-tirar{margin-left:8px;border:1px solid #c4b5fd;background:#fff;color:#5b21b6;border-radius:8px;height:24px;padding:0 8px;font-size:11px;font-weight:800;cursor:pointer;vertical-align:middle}
+.fp-modal{max-height:88vh;overflow-y:auto}
 .ver-tit{font-size:11px;font-weight:700;color:#fde68a;line-height:1.2;margin-top:2px}
 </style>
 </head>
@@ -799,7 +801,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.56</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.57</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -2074,6 +2076,7 @@ function atualizarChip(){
     $("cicloBadge").hidden=true;$("dataTxt").parentNode.classList.remove("atrasado");
     info.hidden=false;info.className="cal-info ferias"+((fe.tipo||"Férias")==="Férias"?" azul":"");
     info.textContent=(fe.tipo==="Luto"?"🖤 ":"🏖️ ")+(fe.tipo||"Férias")+(fe.ini===fe.fim?" — dia "+fe.ini.slice(8)+"/"+fe.ini.slice(5,7):" — de "+fe.ini.slice(8)+"/"+fe.ini.slice(5,7)+" até "+fe.fim.slice(8)+"/"+fe.fim.slice(5,7))+(/^(Férias|Folga)/.test(fe.tipo||"Férias")?". Bom descanso!":".");
+    {const bt=document.createElement("button");bt.type="button";bt.className="cal-tirar";bt.textContent="🗑️ Tirar";bt.onclick=ev=>{ev.stopPropagation();tirarMarcaDia(fe,h)};info.appendChild(bt)}
     return;
   }
   if(!e&&cal[h.slice(0,7)]){
@@ -2169,10 +2172,10 @@ function abrirFolgaPend(pend){
   const sel=new Set(),f=document.createElement("div");f.className="modal-fundo obs-fundo";
   const fecha=()=>f.remove();
   function desenha(){
-    f.innerHTML=`<div class="modal obs-modal"><h3>🟣 Dias que não trabalhei</h3><div class="hint">Toque nos dias e depois no motivo. O dia sai das pendentes e fica marcado no calendário.</div>`
+    f.innerHTML=`<div class="modal obs-modal fp-modal"><h3>🟣 Dias que não trabalhei</h3><div class="hint">1º toque no dia (ou nos dias) · 2º toque no motivo. O dia sai das pendentes e fica roxo no calendário.</div>`
       +`<div class="fp-chips">`+pend.map(p=>`<button type="button" class="fp-chip${sel.has(p.dia)?" on":""}" data-d="${p.dia}">Et. ${p2(p.etapa)} <small>${p.dia.slice(8)}/${p.dia.slice(5,7)}</small></button>`).join("")+`</div>`
       +`<button type="button" class="fp-todas">${sel.size===pend.length?"Desmarcar todas":"Marcar todas"}</button>`
-      +`<div class="fp-tipos">`+["Folga eleição","Luto","Atestado","Outro"].map(t=>`<button type="button" class="fp-tipo" data-t="${t}"${sel.size?"":" disabled"}>${t}</button>`).join("")+`</div>`
+      +`<div class="hint" style="margin-top:6px">${sel.size?"Motivo para "+sel.size+" dia(s):":"👆 Primeiro toque no dia, aí escolha o motivo"}</div><div class="fp-tipos">`+["Folga eleição","Luto","Atestado","Outro"].map(t=>`<button type="button" class="fp-tipo" data-t="${t}"${sel.size?"":" disabled"}>${t}</button>`).join("")+`</div>`
       +`<div class="obs-bts" style="grid-template-columns:1fr"><button type="button" class="fp-canc">Cancelar</button></div></div>`;
     f.querySelectorAll(".fp-chip").forEach(b=>b.onclick=()=>{const d=b.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);desenha()});
     f.querySelector(".fp-todas").onclick=()=>{if(sel.size===pend.length)sel.clear();else pend.forEach(p=>sel.add(p.dia));desenha()};
@@ -2201,6 +2204,17 @@ function desenharFerias(){
     const tot=anos[a].reduce((t,f)=>t+diasEntre(f.fim,f.ini)+1,0);
     return `<div class="label" style="margin-top:8px">${a} — ${tot} dias no total</div>`+anos[a].map(f=>`<div class="fer-item"><span>🏖️ <b>${esc(f.tipo||"Férias")}</b> · ${fmtCurto(f.ini)} até ${fmtCurto(f.fim)} (${diasEntre(f.fim,f.ini)+1} dias)</span><button type="button" onclick="apagarFerias('${f.id}')" aria-label="Apagar">🗑️</button></div>`).join("");
   }).join("");
+}
+// 🗑️ tira a marcação (luto/folga/férias) só deste dia; os outros dias do período continuam
+function tirarMarcaDia(fe,dia){
+  const um=fe.ini===fe.fim,tipo=fe.tipo||"Férias",dd=dia.slice(8)+"/"+dia.slice(5,7);
+  const msg=um?"Tirar "+tipo+" do dia "+dd+"?\n\nO dia volta ao normal no calendário.":"Tirar só o dia "+dd+" de "+tipo+" ("+fmtCurto(fe.ini)+" até "+fmtCurto(fe.fim)+")?\n\nOs outros dias do período continuam.";
+  if(!confirm(msg))return;
+  ferias=ferias.filter(x=>x!==fe&&String(x.id)!==String(fe.id));
+  let k=1;
+  if(fe.ini<dia)ferias.push({id:Date.now()+k++,ini:fe.ini,fim:somaDias(dia,-1),tipo:fe.tipo});
+  if(dia<fe.fim)ferias.push({id:Date.now()+k++,ini:somaDias(dia,1),fim:fe.fim,tipo:fe.tipo});
+  salvarFerias();desenharCal();render();
 }
 function apagarFerias(id){if(!confirm("Apagar este período?"))return;ferias=ferias.filter(f=>String(f.id)!==String(id));salvarFerias();desenharFerias();desenharCal();render()}
 $("feriasBtn").onclick=()=>{$("ferIni").value="";$("ferDias").value="";$("ferFimData").value="";mostrarFimFerias();desenharFerias();$("feriasFundo").hidden=false};
@@ -3301,7 +3315,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.56";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.57";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
