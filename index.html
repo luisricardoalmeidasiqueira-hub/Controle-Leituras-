@@ -729,6 +729,8 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .sf-bts button.on{outline:2px solid #2563eb;background:#dbeafe}
 .cal-tirar{margin-left:8px;border:1px solid #c4b5fd;background:#fff;color:#5b21b6;border-radius:8px;height:24px;padding:0 8px;font-size:11px;font-weight:800;cursor:pointer;vertical-align:middle}
 .fp-modal{max-height:88vh;overflow-y:auto}
+.hr-bts{display:flex;gap:6px}
+#hrSalva{background:#dcfce7!important;color:#166534}
 .ver-tit{font-size:11px;font-weight:700;color:#fde68a;line-height:1.2;margin-top:2px}
 </style>
 </head>
@@ -801,7 +803,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.57</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.58</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -2042,7 +2044,7 @@ function render(){atualizarNomes();
        if(ph&&b.n>1)base+=ph>b.media?` · <span style="color:#15803d">▲ acima da base</span>`:ph<b.media?` · <span style="color:#b45309">▼ abaixo da base</span>`:" · = na base"}
      const ea=etapaLivros(somaMes(m,-1),etapa),metaE=ea.n?`<div class="hr-base">🎯 Mês passado esta etapa: <b>${fmtDur(ea.min)}</b> trabalhadas · ${porHora(ea.q,ea.min)}/h${el.n?(el.min<ea.min?' · <span style="color:#15803d">▲ mais rápido</span>':el.min>ea.min?' · <span style="color:#b45309">▼ mais devagar</span>':""):""}</div>`:"";
      if(el.n){hb.innerHTML=`<div class="hr-et"><div class="hr-res">⏳ ${el.ini} → ${el.fim} · <b>${fmtDur(el.min)}</b> trabalhadas · ⚡ <b>${ph}</b> leituras/hora</div><div class="hr-base">pelos livros com ⏱️ · pausa não conta${q>el.q?" · tem livro sem horário":""}</div>`+metaE+(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`}else{
-     hb.innerHTML=`<div class="hr-et"><div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label>${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`}</div>`
+     hb.innerHTML=`<div class="hr-et"><div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label><span class="hr-bts">${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:""}<button type="button" id="hrSalva" aria-label="Salvar horas">💾</button>${v.ini&&v.fim?`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`:""}</span></div>`
        +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
        +(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`;
      }
@@ -2052,6 +2054,7 @@ function render(){atualizarNomes();
      $("hrIni").onchange=grava;$("hrFim").onchange=grava;
      const ag=$("hrAgora");if(ag)ag.onclick=()=>{const d=new Date(),h=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(!$("hrIni").value)$("hrIni").value=h;else $("hrFim").value=h;grava()};
      const lp=$("hrLimpa");if(lp)lp.onclick=()=>{if(confirm("Apagar a hora de começo e fim da Etapa "+p2(etapa)+"?")){delete horas[k];salvarHoras();render()}};
+     const sv=$("hrSalva");if(sv)sv.onclick=()=>{if(!$("hrIni").value&&!$("hrFim").value){alert("Coloque a hora que começou e a que terminou.");return}grava();toast("💾 Horário da etapa salvo")};
    }}}
   desenharCrono();desenharGuardDot();pintarEtapas();atualizarChip();atualizarPendentes();atualizarBannerCal();
   {const cp=[];/* faixa "Voltar pra confirmar" desligada: o aviso fica só na bolinha laranja do 📝 */$("confFaixa").innerHTML=cp.slice(0,4).map(x=>`<button type="button" class="voltar-lista" onclick="abrirConf('${x.r.id}')">📍 Voltar pra confirmar: livro ${esc(x.r.livro)} · Etapa ${p2(x.r.etapa)}</button>`).join("")}
@@ -3315,7 +3318,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.57";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.58";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3843,6 +3846,8 @@ window.hr2Imp=function(id,foto){
 const FK=KEY+"_dia_fechado",IK=KEY+"_dia_intervalo";let fechado={},interv={};
 try{fechado=JSON.parse(localStorage.getItem(FK)||"{}")||{}}catch(e){}try{interv=JSON.parse(localStorage.getItem(IK)||"{}")||{}}catch(e){}
 const salvaF=()=>{try{localStorage.setItem(FK,JSON.stringify(fechado));localStorage.setItem(IK,JSON.stringify(interv))}catch(e){}};
+// horário da etapa (▶ Começou / ⏹ Terminou) do dia: vale quando os livros não têm horário
+function ehDia(d,rs){for(const e of new Set(rs.map(r=>r.etapa))){const v=horas[d.slice(0,7)+"|"+e];if(v&&v.ini&&v.fim)return v}return null}
 const barra=document.createElement("div");barra.id="hr2Dia";barra.className="hr2-dia";barra.hidden=true;
 $("cronoLivro").after(barra);
 barra.addEventListener("click",e=>{
@@ -3852,6 +3857,7 @@ barra.addEventListener("click",e=>{
   if(a==="reabrir"){delete fechado[d];salvaF();resumo();return}
   if(a==="int"){const v=prompt("☕ Quantos minutos de intervalo (almoço, descanso) tirar do dia?\n(0 = nenhum)",String(interv[d]||0));if(v===null)return;const n=parseInt(v,10);if(isNaN(n)||n<0)return;if(n)interv[d]=n;else delete interv[d];salvaF();resumo();return}
   if(a==="fechar"){
+    if(!rs.some(r=>duracao(r))&&!cronos.some(c=>c.segs.length||c.run)&&!ehDia(d,rs)){alert("Pra encerrar o dia, coloque a hora que começou e terminou a etapa (▶ Começou / ⏹ Terminou, depois toque no 💾) ou cronometre os livros.\n\nAí toque em Encerrar.");return}
     if(cronos.length&&!confirm("Tem cronômetro aberto ("+cronos.length+").\n\nEncerrar o dia mesmo assim? O fim do dia será o último livro terminado."))return;
     perguntarSeqNoFim(d,rs,()=>{fechado[d]=rs.length;salvaF();resumo()})
   }
@@ -3863,20 +3869,21 @@ function resumo(){
   const crs=d===hoje()?cronos.filter(c=>c.segs.length||c.run).map(c=>{const r=c.recId?registros.find(x=>String(x.id)===c.recId):(c.livro?rs.find(x=>x.livro===c.livro&&!duracao(x)):null);const tr=c.segs.map(g=>hmDe(g[0])+"–"+hmDe(g[1]));if(c.run)tr.push(hmDe(c.run)+"–"+agoraHM());return{data:d,ini:hmDe(cronoIni(c)),fim:c.run?agoraHM():hmDe(c.segs[c.segs.length-1][1]),pausa:true,trechos:tr,min:cronoMin(c),qtd:r&&!duracao(r)?r.qtd:0,rid:r&&r.id}}):[];
   const noCr=new Set(crs.map(c=>c.rid).filter(Boolean));
   const com=rs.filter(r=>duracao(r)),sem=rs.filter(r=>!duracao(r)&&!noCr.has(r.id)),itens=com.concat(crs),minLiv=minutosUniao(itens)||itens.reduce((t,r)=>t+(r.min||duracao(r)),0);
-  const cq=itens.filter(r=>r.qtd),q=cq.reduce((t,r)=>t+r.qtd,0),minQ=minutosUniao(cq)||cq.reduce((t,r)=>t+(r.min||duracao(r)),0);
-  const ini=itens.map(r=>r.ini).filter(Boolean).sort()[0],fim=itens.map(r=>r.fim).filter(Boolean).sort().slice(-1)[0];
+  const eh=itens.length?null:ehDia(d,rs);
+  const cq=itens.filter(r=>r.qtd),q=eh?rs.reduce((t,r)=>t+r.qtd,0):cq.reduce((t,r)=>t+r.qtd,0),minQ=eh?duracao(eh):(minutosUniao(cq)||cq.reduce((t,r)=>t+(r.min||duracao(r)),0));
+  const ini=eh?eh.ini:itens.map(r=>r.ini).filter(Boolean).sort()[0],fim=eh?eh.fim:itens.map(r=>r.fim).filter(Boolean).sort().slice(-1)[0];
   let span=0;if(ini&&fim){span=minDe(fim)-minDe(ini);if(span<0)span+=1440}
   const it=interv[d]||0,total=span?Math.max(0,span-it):minLiv;
   const todas=rs.reduce((t,r)=>t+r.qtd,0),vel=minQ&&q?porHora(q,minQ):0,velTxt=vel?` · ⚡ <b>${vel}</b> leituras/hora`:"";
   const aberto=cronos.length,dl=d===hoje()?"Hoje":d.slice(8)+"/"+d.slice(5,7);
   const btInt=`<button type="button" class="hr2-b" data-a="int" aria-label="Intervalo">☕${it?" "+fmtDur(it):""}</button>`;
   barra.hidden=false;
-  if(fechado[d]===rs.length&&!aberto&&itens.length){
+  if(fechado[d]===rs.length&&!aberto&&(itens.length||eh)){
     barra.className="hr2-dia ok";
-    barra.innerHTML=`<span class="hr2-txt">🏁 ${dl} encerrado: <b>${fmtDur(total)}</b> trabalhadas${velTxt}<small>${ini||"--:--"} → ${fim||"--:--"}${it?" · intervalo "+fmtDur(it):""} · nos livros ${fmtDur(minLiv)} · ${rs.length} livro(s) · ${rs.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras</small></span>${btInt}<button type="button" class="hr2-b" data-a="reabrir">↩</button>`;
+    barra.innerHTML=`<span class="hr2-txt">🏁 ${dl} encerrado: <b>${fmtDur(total)}</b> trabalhadas${velTxt}<small>${ini||"--:--"} → ${fim||"--:--"}${it?" · intervalo "+fmtDur(it):""} · ${eh?"pelo horário da etapa":"nos livros "+fmtDur(minLiv)} · ${rs.length} livro(s) · ${rs.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras</small></span>${btInt}<button type="button" class="hr2-b" data-a="reabrir">↩</button>`;
   }else{
     barra.className="hr2-dia";
-    barra.innerHTML=`<span class="hr2-txt">⏱️ ${dl}: <b>${fmtDur(total)}</b> trabalhadas até agora${velTxt}<small>${ini?"desde "+ini+" até o último livro"+(it?" · intervalo "+fmtDur(it):"")+" · ":""}${sem.length?sem.length+" livro(s) sem horário · ":""}${aberto?"cronômetro aberto ("+aberto+") · ":""}toque em Encerrar quando acabar</small></span>${btInt}<button type="button" class="hr2-b hr2-go" data-a="fechar">🏁 Encerrar</button>`;
+    barra.innerHTML=`<span class="hr2-txt">⏱️ ${dl}: <b>${fmtDur(total)}</b> trabalhadas até agora${velTxt}<small>${ini?"desde "+ini+(eh?" até "+fim+" (horário da etapa)":" até o último livro")+(it?" · intervalo "+fmtDur(it):"")+" · ":""}${sem.length&&!eh?sem.length+" livro(s) sem horário · ":""}${aberto?"cronômetro aberto ("+aberto+") · ":""}toque em Encerrar quando acabar</small></span>${btInt}<button type="button" class="hr2-b hr2-go" data-a="fechar">🏁 Encerrar</button>`;
   }
 }
 const atualizar=()=>{marcar();resumo()};
