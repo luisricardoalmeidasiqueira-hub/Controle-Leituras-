@@ -732,6 +732,10 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .hr-bts{display:flex;gap:6px}
 #hrSalva{background:#dcfce7!important;color:#166534}
 .hr-lin{align-items:end}
+.hr-lin input{display:flex!important;align-items:center;line-height:normal!important;padding:0 8px!important}
+.hr-lin input::-webkit-datetime-edit{display:flex;align-items:center;height:100%;padding:0;margin:0;line-height:normal}
+.hr-lin input::-webkit-datetime-edit-fields-wrapper{display:flex;align-items:center;height:100%;padding:0}
+.hr-lin input::-webkit-date-and-time-value{display:flex;align-items:center;height:100%;min-height:0;margin:0;text-align:left}
 .hr-bts{align-items:center;align-self:end}
 .hr-lin button,.hr2-b{display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important}
 #hrSalva,#hrLimpa{width:40px;height:34px;padding:0!important;font-size:17px}
@@ -809,7 +813,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.59</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.60</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -3327,7 +3331,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.59";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.60";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
