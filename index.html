@@ -698,7 +698,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .num-chave{display:inline-block;margin-left:3px;font-size:15px;vertical-align:middle;cursor:pointer}
 .ed-chaves{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ed-chaves .chave-tag{margin:0;border-style:solid;font:inherit;font-size:12px;font-weight:800}
 .ch-add{height:32px;border:1px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:0 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}.hr-lin input[type=time]{height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:normal}.hr-lin input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}.hr-lin input::-webkit-datetime-edit{padding:0;display:flex;align-items:center;justify-content:center}.hr-lin button{height:40px}</style>
+#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}.hr-lin input[type=time]{height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:normal}.hr-lin input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}.hr-lin input::-webkit-datetime-edit{padding:0;display:flex;align-items:center;justify-content:center}.hr-lin button{height:40px}.ia-topo{position:relative}.ia-pt{position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid #4b5563;background:#9ca3af}.hr-quieto .hr-lin{pointer-events:none}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle de Leituras">
@@ -722,7 +722,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <body>
 <div class="app">
 <header><div class="head-row"><div class="head-tit"><div class="avatar-wrap"><img id="fotoPerfil" class="foto-perfil" alt="Minha foto"><span id="fotoVazia" class="foto-perfil foto-vazia" role="button" aria-label="Escolher foto" hidden>👤</span><button id="fotoLapis" class="foto-lapis" type="button" aria-label="Editar foto">✏️</button></div><div><h1>Controle de Leituras</h1><div id="verTit" class="ver-tit"></div><p>Lançamento por etapa, livro e intervalo</p></div></div>
-<div class="head-btns"><button id="menuBtn" class="hbtn menu-btn" type="button" title="Mais: releituras, arquivadas, ajuda, exportar, backup..." aria-label="Mais opções">☰<span id="menuDot" class="rel-badge" hidden></span></button><button id="equipBtn" class="hbtn" type="button" title="Equipamentos de Luís Ricardo (PDA e impressora)" aria-label="Equipamentos de Luís Ricardo">📟</button><button id="compartilharApp" class="hbtn" type="button" title="Compartilhar aplicativo" aria-label="Compartilhar aplicativo">📤</button><button id="atualizarApp" class="hbtn" type="button" title="Atualizar aplicativo" aria-label="Atualizar aplicativo">🔄 <span id="verPill"></span></button></div></div></header>
+<div class="head-btns"><button id="menuBtn" class="hbtn menu-btn" type="button" title="Mais: releituras, arquivadas, ajuda, exportar, backup..." aria-label="Mais opções">☰<span id="menuDot" class="rel-badge" hidden></span></button><button id="iaTopo" class="hbtn ia-topo" type="button" title="Leitura com IA: trocar a chave" aria-label="Leitura com IA" onclick="abrirIA()">🤖<span id="iaTopoDot" class="ia-pt"></span></button><button id="equipBtn" class="hbtn" type="button" title="Equipamentos de Luís Ricardo (PDA e impressora)" aria-label="Equipamentos de Luís Ricardo">📟</button><button id="compartilharApp" class="hbtn" type="button" title="Compartilhar aplicativo" aria-label="Compartilhar aplicativo">📤</button><button id="atualizarApp" class="hbtn" type="button" title="Atualizar aplicativo" aria-label="Atualizar aplicativo">🔄 <span id="verPill"></span></button></div></div></header>
 <main>
 <section class="card">
 <div class="topo">
@@ -788,7 +788,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.65</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.67</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -2071,7 +2071,11 @@ try{if(!localStorage.getItem(KEY+"_fix_cal_dez26")){const o=JSON.parse(localStor
 try{if(!localStorage.getItem(KEY+"_fix_cal_jan27")){const m="2027-01";
   if(!cal[m]||(prov.has(m)&&!editados.has(m))){cal[m]=["2027-01-05"];ajustarSeguintes(m,0);prov.add(m);editados.add(m);salvarCal();salvarProv();completarProvisorio(m)}
   localStorage.setItem(KEY+"_fix_cal_jan27","1")}}catch(e){}
-{const _render=render;render=function(){try{ratearEtapas()}catch(e){}return _render.apply(this,arguments)}}
+{const _render=render;render=function(){try{ratearEtapas()}catch(e){}const r=_render.apply(this,arguments);try{const hb=$("horaEtapa");if(hb){hb.classList.add("hr-quieto");clearTimeout(window._hrQ);window._hrQ=setTimeout(()=>hb.classList.remove("hr-quieto"),700)}}catch(e){}return r}}
+// 🛡️ Hora da etapa: o seletor de hora do iPhone só abre quando você toca de verdade no campo (nada de abrir sozinho e preencher a hora atual)
+let hrToque=0;
+["pointerdown","touchstart","mousedown"].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest(".hr-lin"))hrToque=Date.now()},true));
+document.addEventListener("focusin",e=>{const el=e.target;if(el&&(el.id==="hrIni"||el.id==="hrFim")&&Date.now()-hrToque>700)el.blur()},true);
 function atualizarChip(){
   // Fala da data escolhida lá em cima (se for hoje, escreve "Hoje")
   const h=$("data").value||hoje(),e=etapaDoDia(h),c=$("calChip");
@@ -3327,7 +3331,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.65";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.67";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3563,7 +3567,7 @@ function impPredio(id){const r=registros.find(x=>String(x.id)===String(id));if(!
     if(n==null)return alert("Não consegui achar o número na foto.\nTire a foto mostrando o título \"Fila de Impressão - 0/84\" e tente de novo, ou digite o número.");
     iq.value=n;mostra()};
 }
-function desenharIA(){const d=$("iaDot");if(!d)return;$("iaBtn").hidden=!!iaChave&&!iaErro;const fb=$("iaRod");if(fb)fb.innerHTML="🤖 Leitura com IA "+(iaChave?(iaErro?"🔴":"🟢"):"⚪");d.style.background=iaChave?(iaErro?"#ef4444":"#22c55e"):"#d1d5db";$("iaBtn").title=iaChave?(iaErro?"Leitura com IA: deu problema ("+iaErro+")":"Leitura com IA: ligada"):"Leitura com IA: desligada (toque pra colocar a chave)"}
+function desenharIA(){const tp=$("iaTopoDot");if(tp){tp.style.background=iaChave?(iaErro?"#ef4444":"#22c55e"):"#9ca3af";const tb=$("iaTopo");if(tb)tb.title=iaChave?(iaErro?"Leitura com IA: deu problema — toque para trocar a chave":"Leitura com IA: ligada — toque para trocar a chave"):"Leitura com IA: desligada — toque para colocar a chave"}const d=$("iaDot");if(!d)return;$("iaBtn").hidden=!!iaChave&&!iaErro;const fb=$("iaRod");if(fb)fb.innerHTML="🤖 Leitura com IA "+(iaChave?(iaErro?"🔴":"🟢"):"⚪");d.style.background=iaChave?(iaErro?"#ef4444":"#22c55e"):"#d1d5db";$("iaBtn").title=iaChave?(iaErro?"Leitura com IA: deu problema ("+iaErro+")":"Leitura com IA: ligada"):"Leitura com IA: desligada (toque pra colocar a chave)"}
 async function iaTestar(){try{const j=await iaChamar([{text:'Responda só JSON: {"ok":true}'}]);iaErro="";desenharIA();alert("🟢 Chave funcionando!\n\nAgora o 📷 lê as fotos (Caixa de Entrada, Roteiro e Resumo) com IA.\nSem internet, o app usa o leitor do celular.\n\nModelo: "+iaModelo)}catch(err){iaErro=String(err.message||err);desenharIA();alert("🔴 Não deu certo: "+iaErro+"."+(/sobrecarregado|limite/.test(iaErro)?"":"\n\nConfira se a chave está certa (é a do Google AI Studio)."))}}
 function abrirIA(){
   const ant=$("iaFundo");if(ant)ant.remove();
