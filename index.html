@@ -698,7 +698,9 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .num-chave{display:inline-block;margin-left:3px;font-size:15px;vertical-align:middle;cursor:pointer}
 .ed-chaves{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ed-chaves .chave-tag{margin:0;border-style:solid;font:inherit;font-size:12px;font-weight:800}
 .ch-add{height:32px;border:1px dashed #f59e0b;background:#fffbeb;color:#92400e;border-radius:999px;padding:0 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}.hr-lin input[type=time]{height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:normal}.hr-lin input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}.hr-lin input::-webkit-datetime-edit{padding:0;display:flex;align-items:center;justify-content:center}.hr-lin button{height:40px}.ia-topo{position:relative}.ia-pt{position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid #4b5563;background:#9ca3af}.hr-quieto .hr-lin{pointer-events:none}</style>
+#lista .num-livro.amar,.num-livro.amar{background:#fbbf24!important;color:#1f2937!important;cursor:pointer}#lista .num-livro.verm,.num-livro.verm{background:#dc2626!important;color:#fff!important;cursor:pointer}.hr-addbox{padding:0!important;margin:2px 0 4px!important;background:none!important;border:0!important}
+#hrMais{width:100%;height:44px;border:0;border-radius:14px;background:#eaf2fb;color:#1d6fc4;font-weight:800;font-size:16px;cursor:pointer}
+.hr-div{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;color:#4b5563}.hr-div input{width:18px;height:18px;margin:0;accent-color:#5f6b7a}.hr-lin input[type=time]{height:40px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:normal}.hr-lin input::-webkit-date-and-time-value{text-align:center;margin:0;min-height:0}.hr-lin input::-webkit-datetime-edit{padding:0;display:flex;align-items:center;justify-content:center}.hr-lin button{height:40px}.ia-topo{position:relative}.ia-pt{position:absolute;right:3px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid #4b5563;background:#9ca3af}.hr-quieto .hr-lin{pointer-events:none}</style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Controle de Leituras">
@@ -716,6 +718,21 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 .fp-tipo:disabled{opacity:.4;cursor:default}
 #lista .num-livro.nova,.num-livro.nova{background:#16a34a!important;color:#fff!important;cursor:pointer}
 .num-meses{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin-left:4px;border-radius:9px;background:#e5e7eb;color:#374151;font-size:11px;font-weight:900;vertical-align:middle;cursor:pointer}
+.resseq-tag.seq-ok,#lista .resseq-tag.seq-ok{background:#dcfce7!important;border:1px solid #86efac!important;color:#166534!important;cursor:pointer}
+.resseq-tag.seq-nao,#lista .resseq-tag.seq-nao{background:#fee2e2!important;border:1px solid #fca5a5!important;color:#991b1b!important;cursor:pointer}
+.seq-estado{border-radius:10px;padding:9px 11px;font-weight:800;font-size:14px;margin:6px 0 4px;background:#f3f4f6;color:#374151}
+.seq-estado.ok{background:#dcfce7;color:#166534}.seq-estado.pend{background:#fee2e2;color:#991b1b}
+.seq-estado small{display:block;font-weight:600;font-size:11.5px;opacity:.85}
+.seq-ops button.x{background:#fee2e2!important;color:#991b1b!important}
+.sf-row{border:1px solid #e5e7eb;border-radius:12px;padding:8px;margin-top:8px}
+.sf-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.sf-st{font-size:12px;font-weight:800}
+.sf-bts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.sf-bts button{height:40px;border:0;border-radius:9px;font-weight:800;font-size:12px;background:#f3f4f6;color:#374151;cursor:pointer}
+.sf-bts button.on{outline:2px solid #2563eb;background:#dbeafe}
+.cal-tirar{margin-left:8px;border:1px solid #c4b5fd;background:#fff;color:#5b21b6;border-radius:8px;height:24px;padding:0 8px;font-size:11px;font-weight:800;cursor:pointer;vertical-align:middle}
+.fp-modal{max-height:88vh;overflow-y:auto}
+.num-atraso{display:inline-flex;align-items:center;height:17px;padding:0 5px;margin-left:4px;border-radius:9px;background:#ffedd5;color:#9a3412;font-size:10.5px;font-weight:900;vertical-align:middle;cursor:pointer}
+.grupo-dia{background:#eef2ff!important;color:#3730a3!important}
 .ver-tit{font-size:11px;font-weight:700;color:#fde68a;line-height:1.2;margin-top:2px}
 </style>
 </head>
@@ -788,7 +805,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.67</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.69</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -946,15 +963,45 @@ const FERIASKEY=KEY+"_ferias";
 // 🗂️ Livros marcados pra ressequenciar: {"003069":{etapa:4,quando:"2026-10-14",nota:"..."}}
 const RESSEQKEY=KEY+"_resseq";let resseq={};try{resseq=JSON.parse(localStorage.getItem(RESSEQKEY)||"{}")||{}}catch(e){}
 function salvarResseq(){try{localStorage.setItem(RESSEQKEY,JSON.stringify(resseq))}catch(e){}}
-function marcarResseq(id){
-  const r=registros.find(x=>String(x.id)===String(id));if(!r)return;const l=r.livro,a=resseq[l];
-  if(a){
-    if(confirm("🗂️ Livro "+l+" está marcado pra sequenciar (desde "+fmt(a.quando)+")."+(a.nota?"\n📝 "+a.nota:"")+"\n\nOK = já sequenciei (tirar o aviso)\nCancelar = continua marcado")){delete resseq[l];salvarResseq();render()}
-    return;
-  }
-  if(!confirm("🗂️ Sequenciar o livro "+l+" no mês que vem?\n\nNa Etapa "+p2(r.etapa)+" o app avisa."))return;
-  resseq[l]={etapa:r.etapa,quando:hoje(),nota:""};salvarResseq();render();
-}
+function marcarResseq(id){const r=registros.find(x=>String(x.id)===String(id));if(!r)return;menuSeq(r.livro,r.etapa)}
+// 🗂️ estado do livro: "pend" = ❌ marcado e ainda não sequenciado · "ok" = ✅ já sequenciado · "" = sem marcação
+function seqEstado(l){const p=resseq[l],d=resseqHist[l];if(p&&(!d||p.quando>=d.quando))return"pend";if(d)return"ok";return""}
+function seqTxt(l){const e=seqEstado(l);if(e==="pend")return"❌ não sequenciado";if(e==="ok"){const d=resseqHist[l];return"✅ sequenciado "+(d.quem==="eu"?"por mim":"por "+d.quem)+" · "+fmt(d.quando).slice(0,5)}return""}
+function seqTagHtml(r){const l=r.livro,e=seqEstado(l);if(!e)return"";const p=resseq[l];
+  return` <span class="resseq-tag ${e==="ok"?"seq-ok":"seq-nao"}" role="button" onclick="menuSeq('${esc(l)}')">${esc(seqTxt(l))}${e==="pend"&&p.nota?" · "+esc(p.nota):""}</span>`}
+// aplica a resposta: eu | outro | marcar | limpar (false = cancelou)
+function seqResponder(l,q,dia,et){
+  if(q==="eu"||q==="outro"){let quem="eu";if(q==="outro"){const n=prompt("Quem fez? (opcional)","");if(n===null)return false;quem=n.trim()||"outra pessoa"}
+    resseqHist[l]={quem,quando:dia||hoje(),pedido:(resseq[l]||{}).quando||""};salvarResseqHist();delete resseq[l];salvarResseq();return true}
+  if(q==="marcar"){const a=resseq[l]||{};resseq[l]={etapa:a.etapa||et||0,quando:hoje(),nota:a.nota||""};salvarResseq();return true}
+  if(q==="limpar"){delete resseq[l];delete resseqHist[l];salvarResseq();salvarResseqHist();return true}
+  return true}
+// ⋮ Seq. livro: mostra se foi sequenciado e deixa marcar ✅ / ❌
+function menuSeq(l,et){
+  if(!et){const g=registros.filter(x=>x.livro===l).sort((a,b)=>a.data<b.data?1:-1)[0];et=g?g.etapa:0}
+  const f=document.createElement("div");f.className="modal-fundo obs-fundo";
+  const e=seqEstado(l),p=resseq[l];
+  f.innerHTML=`<div class="modal obs-modal hl-modal"><div class="hl-tit">🗂️ Livro ${esc(l)}<button type="button" class="c hl-x" aria-label="Fechar">✕</button></div>
+  <div class="seq-estado ${e||"sem"}">${e?esc(seqTxt(l))+(e==="pend"?"<small>marcado em "+fmt(p.quando).slice(0,5)+"</small>":""):"Sem marcação de sequenciar"}</div>
+  <div class="seq-ops"><button type="button" data-q="eu">✅ Sequenciado — fui eu</button><button type="button" data-q="outro">👥 Sequenciado por outra pessoa</button>${e==="pend"?"":`<button type="button" class="x" data-q="marcar">❌ Ainda não sequenciei<small>o app avisa no mês que vem</small></button>`}${e?`<button type="button" class="n" data-q="limpar">🧹 Limpar marcação</button>`:""}</div></div>`;
+  document.body.appendChild(f);f.querySelector(".c").onclick=()=>f.remove();f.onclick=ev=>{if(ev.target===f)f.remove()};
+  f.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{if(!seqResponder(l,b.dataset.q,hoje(),et))return;f.remove();render()})}
+// 🏁 ao encerrar o dia: pergunta dos livros de hoje que estavam marcados pra sequenciar
+function perguntarSeqNoFim(d,rs,depois){
+  const ls=[...new Set(rs.map(r=>r.livro))].filter(l=>seqEstado(l)==="pend"&&resseq[l].quando.slice(0,7)<d.slice(0,7));
+  if(!ls.length){depois();return}
+  const f=document.createElement("div");f.className="modal-fundo obs-fundo";
+  f.innerHTML=`<div class="modal obs-modal hl-modal"><div class="hl-tit">🗂️ Foi sequenciado?<button type="button" class="c hl-x" aria-label="Fechar">✕</button></div><div class="hint">Estes livros de hoje estavam marcados pra sequenciar:</div>`
+   +ls.map(l=>`<div class="sf-row" data-l="${esc(l)}"><div class="sf-top"><b>Livro ${esc(l)}</b><span class="sf-st">${esc(seqTxt(l))}</span></div><div class="sf-bts"><button type="button" data-q="eu">✅ Fui eu</button><button type="button" data-q="outro">👥 Outra pessoa</button><button type="button" data-q="nao">❌ Ainda não</button></div></div>`).join("")
+   +`<div class="obs-bts" style="grid-template-columns:1fr 1fr;margin-top:10px"><button type="button" class="sf-voltar">Voltar</button><button type="button" class="sf-enc">🏁 Encerrar o dia</button></div></div>`;
+  document.body.appendChild(f);
+  const fecha=()=>{f.remove();render()};
+  f.querySelector(".c").onclick=fecha;f.querySelector(".sf-voltar").onclick=fecha;
+  f.querySelector(".sf-enc").onclick=()=>{f.remove();render();depois()};
+  f.querySelectorAll(".sf-row").forEach(row=>{const l=row.dataset.l;row.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+    const q=b.dataset.q;if(q!=="nao"&&!seqResponder(l,q,d))return;
+    row.querySelectorAll("[data-q]").forEach(x=>x.classList.toggle("on",x===b));
+    row.querySelector(".sf-st").textContent=q==="nao"?"❌ não sequenciado":seqTxt(l)})})}
 // 🗂️ foi sequenciado? fui eu / outra pessoa / ainda não
 let resseqHist={};try{resseqHist=JSON.parse(localStorage.getItem(KEY+"_resseq_hist")||"{}")||{}}catch(e){}
 function salvarResseqHist(){try{localStorage.setItem(KEY+"_resseq_hist",JSON.stringify(resseqHist))}catch(e){}}
@@ -1253,7 +1300,7 @@ function minutosUniao(rs){const iv=[];rs.forEach(r=>{(r.pausa&&r.trechos&&r.trec
 function etapaLivros(m,e){const t=registros.filter(r=>r.etapa===e&&r.data.startsWith(m)&&!r.releitura&&duracao(r));if(!t.length)return{n:0};
   return{n:t.length,min:minutosUniao(t)||t.reduce((a,r)=>a+duracao(r),0),q:t.reduce((a,r)=>a+r.qtd,0),ini:t.map(r=>r.ini).sort()[0],fim:t.map(r=>r.fim).sort().slice(-1)[0]}}
 function baseHoras(){let q=0,d=0,melhor=0,n=0;const ks=new Set(Object.keys(horas));registros.forEach(r=>{if(!r.releitura&&duracao(r))ks.add(r.data.slice(0,7)+"|"+r.etapa)});
-  for(const k of ks){const[m,e]=k.split("|"),el=etapaLivros(m,+e),hv=horas[k];let l,du;if(hv&&hv.d&&duracao(hv)&&registros.some(r=>r.etapa===+e&&r.data.startsWith(m)&&!r.releitura&&r.qtd&&!livrosDoHorario(m,e,hv).includes(r))){du=duracao(hv);l=livrosDoHorario(m,e,hv).reduce((a,r)=>a+r.qtd,0)}else if(el.n){l=el.q;du=el.min}else{du=duracao(horas[k]);l=leitEtapa(m,+e)}if(!du||!l)continue;q+=l;d+=du;n++;melhor=Math.max(melhor,porHora(l,du))}return{media:porHora(q,d),melhor,n}}
+  for(const k of ks){const[m,e]=k.split("|"),el=etapaLivros(m,+e),hv=horas[k];let l,du;if(hv&&hv.d&&duracao(hv)&&registros.some(r=>r.etapa===+e&&r.data.startsWith(m)&&!r.releitura&&r.qtd&&!r.cong&&!livrosDoHorario(m,e,hv).includes(r))){du=duracao(hv);l=livrosDoHorario(m,e,hv).reduce((a,r)=>a+r.qtd,0)}else if(el.n){l=el.q;du=el.min}else{du=duracao(horas[k]);l=leitEtapa(m,+e)}if(!du||!l)continue;q+=l;d+=du;n++;melhor=Math.max(melhor,porHora(l,du))}return{media:porHora(q,d),melhor,n}}
 // 🎯 quanto o mesmo livro levou no mês passado
 function metaLivro(livro,m){if(!livro)return 0;const ant=somaMes(m,-1),r=registros.find(x=>x.livro===livro&&!x.releitura&&x.data.startsWith(ant)&&duracao(x));return r?duracao(r):0}
 function txtMeta(x){const mt=metaLivro(x.livro,mes());if(!mt)return"";const el=cronoMin(x),fa=mt-el;
@@ -1806,17 +1853,31 @@ document.addEventListener("input",e=>{const i=e.target;if(!i.classList||!i.class
 const BRASAO_TATUI="data:image/png;base64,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";
 // 🤝 só as cidades onde você ajudou (sua cidade fica no selinho 📍 ao lado)
 // ⏳ quadro de horas da etapa: mostra só o resumo; o resto (base, por livro, rankings) abre na setinha ▾
+// 📌 mesma etapa em outro dia: guarda o horário do dia anterior nos livros dele e abre o horário de hoje
+function congLinhas(m,n){const g={};registros.forEach(r=>{if(r.cong&&r.etapa===n&&r.data.startsWith(m)&&!r.releitura&&duracao(r))(g[r.data]=g[r.data]||[]).push(r)});
+  return Object.keys(g).sort().map(d=>{const t=g[d],ini=t.map(r=>r.ini).sort()[0],fim=t.map(r=>r.fim).sort().slice(-1)[0],min=minutosUniao(t)||t.reduce((a,r)=>a+duracao(r),0);
+    return `<div class="hr-res hr-dia">📅 ${d.slice(8)}/${d.slice(5,7)}: <b>${ini} → ${fim}</b> · ${fmtDur(min)} <small>(guardado)</small></div>`}).join("")}
+function congelarHorario(m,n,k){const v=horas[k];if(!v||!v.d||!v.ini||!v.fim)return;
+  const inc=livrosDoHorario(m,n,v),dd=v.d.slice(8)+"/"+v.d.slice(5,7);
+  if(!inc.length||inc.some(r=>!duracao(r)))return alert("Os livros de "+dd+" ainda estão sem horário. Espere um instante e toque de novo.");
+  if(!confirm("Guardar o horário de "+dd+" ("+v.ini+" → "+v.fim+") nos livros desse dia e começar o horário de hoje?"))return;
+  inc.forEach(r=>{if(r.est)r.cong=true});
+  delete horas[k];salvarHoras();try{localStorage.setItem(KEY,JSON.stringify(registros))}catch(e){}
+  render()}
 let hrAberto=false;try{hrAberto=localStorage.getItem(KEY+"_hr_aberto")==="1"}catch(e){}
 function recolherHora(hb){const et=hb.querySelector(".hr-et");if(!et)return;const ch=[...et.children];let k=0;
-  if(ch[0]&&ch[0].classList.contains("hr-lin"))k=ch[1]&&ch[1].classList.contains("hr-res")?2:1;else if(ch[0]&&ch[0].classList.contains("hr-res"))k=1;else return;
+  if(ch[0]&&(ch[0].classList.contains("hr-lin")||ch[0].classList.contains("hr-res"))){k=1;while(ch[k]&&ch[k].classList.contains("hr-res"))k++}else return;
   const resto=ch.slice(k);if(!resto.length)return;const box=document.createElement("div");box.className="hr-mais";box.hidden=!hrAberto;resto.forEach(e=>box.appendChild(e));et.appendChild(box);
   const bt=document.createElement("button");bt.type="button";bt.className="hr-seta";bt.textContent=hrAberto?"▴ menos":"▾ mais";bt.setAttribute("aria-label",hrAberto?"Esconder detalhes das horas":"Ver detalhes das horas");
   bt.onclick=e=>{e.stopPropagation();hrAberto=!hrAberto;try{localStorage.setItem(KEY+"_hr_aberto",hrAberto?"1":"0")}catch(x){}box.hidden=!hrAberto;bt.textContent=hrAberto?"▴ menos":"▾ mais";bt.setAttribute("aria-label",hrAberto?"Esconder detalhes das horas":"Ver detalhes das horas")};
   const alvo=ch[k-1];if(alvo.classList.contains("hr-res")){alvo.appendChild(bt)}else{et.insertBefore(bt,box)}}
 // número do livro: 🔵 azul = também feito no mês passado · 🟡 amarelo = não achei no mês passado · 🔴 vermelho = lançado fora do dia do calendário
+function difDiasISO(a,b){const u=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));return Math.round((u(a)-u(b))/864e5)}
+function semISO(d){return["dom","seg","ter","qua","qui","sex","sáb"][new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).getDay()]}
 function numLivroHtml(r){const ma=somaMes(r.data.slice(0,7),-1),pa=r.releitura?[]:registros.filter(x=>mesmoLivro(x.livro,r.livro)&&!x.releitura&&x.data.startsWith(ma));
   // quantos meses (antes deste) o livro já foi feito
   const mesR=r.data.slice(0,7),mesesFeitos=r.releitura?[]:[...new Set(registros.filter(x=>mesmoLivro(x.livro,r.livro)&&!x.releitura&&x.data.slice(0,7)<mesR).map(x=>x.data.slice(0,7)))].sort().reverse();
+  const dEt=r.releitura?"":diaDaEtapa(r.data.slice(0,7),r.etapa),dAt=dEt&&r.data>dEt?difDiasISO(r.data,dEt):0,atr=dAt>0?`<small class="num-atraso" role="button" title="Lançado ${dAt} dia(s) depois do dia da etapa" onclick='alert("⏰ Livro ${esc(r.livro)} lançado ${dAt} dia(s) depois do dia da etapa no calendário ("+${JSON.stringify(fmt(dEt).slice(0,5))}+").")'>⏰${dAt}d</small>`:"";
   const nMes=mesesFeitos.length,primeiraVez=!r.releitura&&!nMes&&registros.some(x=>!x.releitura&&x.data.slice(0,7)<mesR);
   const cm=nMes?`<small class="num-meses" role="button" title="Já feito em ${nMes} mês(es)" onclick='alert(${JSON.stringify("📚 Livro "+r.livro+" já foi feito em "+nMes+(nMes>1?" meses":" mês")+":\n"+mesesFeitos.map(m=>nomeMes(m)).join("\n")).replace(/'/g,"&#39;")})'>${nMes}</small>`:"";
   const ck=r.releitura||!chavesDoLivro(r.livro).length?"":`<span class="num-chave" role="button" onclick="abrirChaves('${esc(r.livro)}')" aria-label="Tem chave neste livro">🔑</span>`;
@@ -1825,14 +1886,14 @@ function numLivroHtml(r){const ma=somaMes(r.data.slice(0,7),-1),pa=r.releitura?[
   const dc=r.releitura?"":diaDaEtapa(r.data.slice(0,7),r.etapa),fora=!!dc&&dc!==r.data;
   const q=pa.reduce((t,x)=>t+(x.qtd||0),0),ds=[...new Set(pa.map(x=>fmt(x.data).slice(0,5)))].join(" e "),
     hist=pa.length?"\n\n🔵 Também foi feito em "+nm+".\nLido em: "+ds+"\nLeituras: "+q+(pa.some(x=>x.nl)?"\nNão lidos: "+pa.reduce((t,x)=>t+(x.nl||0),0):"")+(pa.some(x=>duracao(x))?"\nTempo: "+fmtDur(pa.reduce((t,x)=>t+duracao(x),0)):""):"";
-  if(fora)return `<b class="num-livro verm" role="button" title="Fora do dia do calendário" ${al("🔴 Livro "+r.livro+" foi lançado em "+fmt(r.data)+", fora do dia do calendário da Etapa "+p2(r.etapa)+" ("+fmt(dc)+")."+hist)}>${esc(r.livro)}</b>${cm}${ck}`;
-  if(primeiraVez)return `<b class="num-livro nova" role="button" title="Primeira vez neste livro" ${al("🟢 Livro "+r.livro+": primeira vez.\n\nNão achei esse livro em nenhum mês anterior no app.")}>${esc(r.livro)}</b>${cm}${ck}`;
+  if(fora)return `<b class="num-livro verm" role="button" title="Fora do dia do calendário" ${al("🔴 Livro "+r.livro+" foi lançado em "+fmt(r.data)+", fora do dia do calendário da Etapa "+p2(r.etapa)+" ("+fmt(dc)+")."+hist)}>${esc(r.livro)}</b>${atr}${cm}${ck}`;
+  if(primeiraVez)return `<b class="num-livro nova" role="button" title="Primeira vez neste livro" ${al("🟢 Livro "+r.livro+": primeira vez.\n\nNão achei esse livro em nenhum mês anterior no app.")}>${esc(r.livro)}</b>${atr}${cm}${ck}`;
   if(!pa.length){
     // 🟡 não achei esse livro no mês passado (só avisa se o mês passado tem leituras lançadas)
     const temAnt=!r.releitura&&registros.some(x=>!x.releitura&&x.data.startsWith(ma));
-    if(temAnt)return `<b class="num-livro amar" role="button" title="Não achei no mês passado" ${al("🟡 Não achei o livro "+r.livro+" em "+nm+".\n\nSe você leu esse livro em "+nm+" e não lançou, vale conferir.")}>${esc(r.livro)}</b>${cm}${ck}`;
-    return `<b class="num-livro" role="button" onclick="procurarLivro('${esc(r.livro)}')">${esc(r.livro)}</b>${cm}${ck}`}
-  return `<b class="num-livro ant" role="button" title="Também feito em ${nm}" ${al("🔵 Livro "+r.livro+" também foi feito em "+nm+".\n\nLido em: "+ds+"\nLeituras: "+q+(pa.some(x=>x.nl)?"\nNão lidos: "+pa.reduce((t,x)=>t+(x.nl||0),0):"")+(pa.some(x=>duracao(x))?"\nTempo: "+fmtDur(pa.reduce((t,x)=>t+duracao(x),0)):""))}>${esc(r.livro)}</b>${cm}${ck}`}
+    if(temAnt)return `<b class="num-livro amar" role="button" title="Não achei no mês passado" ${al("🟡 Não achei o livro "+r.livro+" em "+nm+".\n\nSe você leu esse livro em "+nm+" e não lançou, vale conferir.")}>${esc(r.livro)}</b>${atr}${cm}${ck}`;
+    return `<b class="num-livro" role="button" onclick="procurarLivro('${esc(r.livro)}')">${esc(r.livro)}</b>${atr}${cm}${ck}`}
+  return `<b class="num-livro ant" role="button" title="Também feito em ${nm}" ${al("🔵 Livro "+r.livro+" também foi feito em "+nm+".\n\nLido em: "+ds+"\nLeituras: "+q+(pa.some(x=>x.nl)?"\nNão lidos: "+pa.reduce((t,x)=>t+(x.nl||0),0):"")+(pa.some(x=>duracao(x))?"\nTempo: "+fmtDur(pa.reduce((t,x)=>t+duracao(x),0)):""))}>${esc(r.livro)}</b>${atr}${cm}${ck}`}
 
 // 🔎 procurar um livro em todos os meses (compara sem os zeros da frente: 3069 = 003069)
 function mesmoLivro(a,b){const n=x=>String(x||"").replace(/\D/g,"").replace(/^0+/,"");return !!n(a)&&n(a)===n(b)}
@@ -1957,12 +2018,15 @@ function render(){atualizarNomes();
    tb.hidden=(!q&&!qp)||filtroRel;tb.textContent=q?"🧾 "+bobinas(q):"🧾 0";tb.title="Cabem "+bobinas(q)*porBobina+" leituras ("+porBobina+" por bobina)"+(qp?" · do prédio só entram as que imprimem":"")+". Toque pra mudar."}
   const nRel=rs.filter(r=>r.releitura).reduce((s,r)=>s+r.qtd,0);$("totRel").hidden=!nRel;$("totRel").textContent=nRel.toLocaleString("pt-BR")+(nRel===1?" releitura":" releituras");
   $("totEtapa").hidden=filtroRel;if(filtroRel){const pend=rs.filter(r=>confDe(r).some(x=>!x.ok)).length;$("nreg").innerHTML=rs.length+" livro"+(rs.length>1?"s":"")+" de releitura"+(pend?` · <span style="color:#b45309;font-weight:700">${pend} pendente${pend>1?"s":""}</span>`:" · tudo confirmado ✔")}
-  const itemHtml=r=>(r.releitura&&!filtroRel)?`<div class="item rel-mini"><div>📝 <b>${esc(r.livro)}</b> · ${r.qtd} releitura${r.qtd>1?"s":""}${chipConf(r).replace("<br>","")}</div><div class="item-btns"><button onclick="editar('${r.id}')" aria-label="Editar">✏️</button><button onclick="del('${r.id}')" aria-label="Excluir">🗑️</button></div></div>`:`<div class="item"><div>${r.ajuda?`<span class="ajuda-tag">🤝 ajuda</span> `:""}${filtroCidade||filtroRel?`<span class="et-tag">Etapa ${p2(r.etapa)}</span> `:""}${r.releitura?'<span class="rel-tag">📝 releitura</span> ':""}${numLivroHtml(r)}${(()=>{const x=r.releitura?null:nlAnterior(r.livro,r.data);return x?`<span class="nl-ant">🚫 ${rotMesNl(x.data,r.data)}: ${x.nl}</span>`:""})()}${r.releitura?"":`<button type="button" class="nl-livro${r.res||r.feitas?" lido":""}" onclick="bandeiraLivro('${r.id}')" title="Foto do Resumo por Mensagem do PDA: o app separa não lidos (002, 009, 041), leituras feitas e 999"><span class="flag-x">🚩</span><small class="f002">RESUMO</small></button>`} · ${esc(r.localidade||"Sem localidade")}${r.prontuario?` · <span class="pront-tag">Pront. ${esc(r.prontuario)}</span>`:""}${r.nl?` · <span class="imp-tag">🚫 ${r.nl} não lidos${pctNL(r.nl,r.qtd)?" · "+pctNL(r.nl,r.qtd):""}</span>`:""}${r.ina?` · <span class="ina-tag" title="082 inativo desligado: não imprime">🔌 ${r.ina} inativos</span>`:""}${r.feitas?` · <span class="feitas-tag" title="Leituras feitas pelo Resumo do PDA">✅ ${r.feitas} feitas</span>`:""}<br>${(()=>{const c=r.releitura?null:cicloReal(r.data,r.etapa,normLoc(r.localidade));const dt=`<label class="dt-edit" title="Toque pra trocar a data">${fmt(r.data)}<input type="date" value="${r.data}" onchange="mudarDataLivro('${r.id}',this)"></label>`;return foraDoLimite(c)?`<span class="dt-atraso">${dt} · ${c} dias</span>`:dt+(c!=null?` · <span class="dt-ok">${c} dias</span>`:"")})()}${(()=>{const d=diaDaEtapa(r.data.slice(0,7),r.etapa);return d?' · <span class="cal-tag">📅 '+d.slice(8)+'/'+d.slice(5,7)+'</span>':""})()}${livroAtrasoTag(r)} · ${r.particionado?r.de+" até "+r.ate+" · ":""}<span class="qtd-tag"><b>${r.qtd}</b> ${r.releitura?'<span style="color:#b45309;font-weight:700">releituras</span>':"leituras"}</span>${(!r.releitura&&!predios[r.livro]&&r.qtd>0)?` · <span class="bob-livro" title="${porBobina} leituras por bobina">${txtBob(qBob(r.livro,r.qtd,r))}</span>`:""}${r.com&&r.com.length?`<br><span class="com-tag">👥 com ${esc(r.com.join(", "))}</span>`:""}${pdaDetalhe(r)}${r.releitura?chipConf(r):""}${predios[r.livro]&&!r.releitura?`<br><span class="predio-tag">🏢 prédio</span> <button type="button" class="imp-pred${imprimir[r.livro]?"":" vazio"}" onclick="impPredio('${r.id}')">🖨️ ${imprimir[r.livro]?qImp(r.livro,r.qtd)+" pra imprimir · "+txtBob(qImp(r.livro,r.qtd)):"quantas imprimem?"}</button><button type="button" class="imp-cam" onclick="impFotoDireto('${r.id}')" aria-label="Foto da Fila de Impressão" title="Foto da Fila de Impressão">📷 FILA</button>`:""}${resseq[r.livro]?` <span class="resseq-tag"${resseq[r.livro].quando.slice(0,7)<r.data.slice(0,7)?"":` role="button" aria-label="Marcado pra sequenciar no mês que vem" onclick="alert('🗂️ Marcado pra sequenciar no mês que vem.\\n\\nNo mês que vem o app avisa quando você lançar este livro.')"`}>🗂️${resseq[r.livro].quando.slice(0,7)<r.data.slice(0,7)?" sequenciar este livro":""}${resseq[r.livro].nota?" · "+esc(resseq[r.livro].nota):""}</span>`:""}${resseqHist[r.livro]&&resseqHist[r.livro].quando.slice(0,7)===r.data.slice(0,7)?` <span class="resseq-tag">🗂️ sequenciado ${resseqHist[r.livro].quem==="eu"?"por mim":"por "+esc(resseqHist[r.livro].quem)}</span>`:""}${rotas[r.livro]&&rotas[r.livro].ruas.length?` <span class="rota-tag">🗺️ ${rotas[r.livro].ruas.length} rua(s)</span>`:""}${r.releitura?"":tagHoraLivro(r)}${r.releitura?"":chaveTag(r)}</div><div class="item-btns"><button class="ib-esc${predios[r.livro]?" predio-on":""}" onclick="marcarPredio('${r.id}')" aria-label="Prédio" title="Prédio: não entra na conta das bobinas"><span class="ib-e">🏢</span><span class="ib-n">Prédio</span></button><button class="ib-esc${resseq[r.livro]?" resseq-on":""}" onclick="marcarResseq('${r.id}')" aria-label="Sequenciar livro" title="Sequenciar livro: avisar no mês que vem"><span class="ib-e">🗂️</span><span class="ib-n">Seq. livro</span></button><button class="ib-esc" onclick="abrirRota('${esc(r.livro)}')" aria-label="Rota do livro" title="Rota do livro"><span class="ib-e">🗺️</span><span class="ib-n">Mapa</span></button><button onclick="horaLivro('${r.id}')" aria-label="Hora do livro" title="Que horas começou e terminou este livro"${r.ini||r.fim?' class="hr-on"':""}><span class="ib-e">⏱️</span><span class="ib-n">Tempo</span></button><button onclick="editar('${r.id}')" aria-label="Editar"><span class="ib-e">✏️</span><span class="ib-n">Editar</span></button><button class="ib-esc" onclick="novaChave('${r.id}')" aria-label="Chave" title="Tenho a chave de um endereço deste livro"><span class="ib-e">🔑</span><span class="ib-n">Tenho a chave</span></button><button class="ib-esc" onclick="del('${r.id}')" aria-label="Excluir" title="${executado(r)&&!duplicado(r)?"Já executado: não pode excluir":"Mandar pra lixeira"}"><span class="ib-e">${executado(r)&&!duplicado(r)?"🔒":"🗑️"}</span><span class="ib-n">${executado(r)&&!duplicado(r)?"Executado":"Lixeira"}</span></button><button class="ib-mais" type="button" onclick="maisLivro(this)" aria-label="Mais opções do livro"><span class="ib-e">⋮</span><span class="ib-n">Mais</span></button></div></div>`;
+  const itemHtml=r=>(r.releitura&&!filtroRel)?`<div class="item rel-mini"><div>📝 <b>${esc(r.livro)}</b> · ${r.qtd} releitura${r.qtd>1?"s":""}${chipConf(r).replace("<br>","")}</div><div class="item-btns"><button onclick="editar('${r.id}')" aria-label="Editar">✏️</button><button onclick="del('${r.id}')" aria-label="Excluir">🗑️</button></div></div>`:`<div class="item"><div>${r.ajuda?`<span class="ajuda-tag">🤝 ajuda</span> `:""}${filtroCidade||filtroRel?`<span class="et-tag">Etapa ${p2(r.etapa)}</span> `:""}${r.releitura?'<span class="rel-tag">📝 releitura</span> ':""}${numLivroHtml(r)}${(()=>{const x=r.releitura?null:nlAnterior(r.livro,r.data);return x?`<span class="nl-ant">🚫 ${rotMesNl(x.data,r.data)}: ${x.nl}</span>`:""})()}${r.releitura?"":`<button type="button" class="nl-livro${r.res||r.feitas?" lido":""}" onclick="bandeiraLivro('${r.id}')" title="Foto do Resumo por Mensagem do PDA: o app separa não lidos (002, 009, 041), leituras feitas e 999"><span class="flag-x">🚩</span><small class="f002">RESUMO</small></button>`} · ${esc(r.localidade||"Sem localidade")}${r.prontuario?` · <span class="pront-tag">Pront. ${esc(r.prontuario)}</span>`:""}${r.nl?` · <span class="imp-tag">🚫 ${r.nl} não lidos${pctNL(r.nl,r.qtd)?" · "+pctNL(r.nl,r.qtd):""}</span>`:""}${r.ina?` · <span class="ina-tag" title="082 inativo desligado: não imprime">🔌 ${r.ina} inativos</span>`:""}${r.feitas?` · <span class="feitas-tag" title="Leituras feitas pelo Resumo do PDA">✅ ${r.feitas} feitas</span>`:""}<br>${(()=>{const c=r.releitura?null:cicloReal(r.data,r.etapa,normLoc(r.localidade));const dt=`<label class="dt-edit" title="Toque pra trocar a data">${fmt(r.data)}<input type="date" value="${r.data}" onchange="mudarDataLivro('${r.id}',this)"></label>`;return foraDoLimite(c)?`<span class="dt-atraso">${dt} · ${c} dias</span>`:dt+(c!=null?` · <span class="dt-ok">${c} dias</span>`:"")})()}${(()=>{const d=diaDaEtapa(r.data.slice(0,7),r.etapa);return d?' · <span class="cal-tag">📅 '+d.slice(8)+'/'+d.slice(5,7)+'</span>':""})()}${livroAtrasoTag(r)} · ${r.particionado?r.de+" até "+r.ate+" · ":""}<span class="qtd-tag"><b>${r.qtd}</b> ${r.releitura?'<span style="color:#b45309;font-weight:700">releituras</span>':"leituras"}</span>${(!r.releitura&&!predios[r.livro]&&r.qtd>0)?` · <span class="bob-livro" title="${porBobina} leituras por bobina">${txtBob(qBob(r.livro,r.qtd,r))}</span>`:""}${r.com&&r.com.length?`<br><span class="com-tag">👥 com ${esc(r.com.join(", "))}</span>`:""}${pdaDetalhe(r)}${r.releitura?chipConf(r):""}${predios[r.livro]&&!r.releitura?`<br><span class="predio-tag">🏢 prédio</span> <button type="button" class="imp-pred${imprimir[r.livro]?"":" vazio"}" onclick="impPredio('${r.id}')">🖨️ ${imprimir[r.livro]?qImp(r.livro,r.qtd)+" pra imprimir · "+txtBob(qImp(r.livro,r.qtd)):"quantas imprimem?"}</button><button type="button" class="imp-cam" onclick="impFotoDireto('${r.id}')" aria-label="Foto da Fila de Impressão" title="Foto da Fila de Impressão">📷 FILA</button>`:""}${seqTagHtml(r)}${rotas[r.livro]&&rotas[r.livro].ruas.length?` <span class="rota-tag">🗺️ ${rotas[r.livro].ruas.length} rua(s)</span>`:""}${r.releitura?"":tagHoraLivro(r)}${r.releitura?"":chaveTag(r)}</div><div class="item-btns"><button class="ib-esc${predios[r.livro]?" predio-on":""}" onclick="marcarPredio('${r.id}')" aria-label="Prédio" title="Prédio: não entra na conta das bobinas"><span class="ib-e">🏢</span><span class="ib-n">Prédio</span></button><button class="ib-esc${resseq[r.livro]?" resseq-on":""}" onclick="marcarResseq('${r.id}')" aria-label="Sequenciar livro" title="Sequenciar livro: ver se foi sequenciado ✅/❌"><span class="ib-e">🗂️</span><span class="ib-n">Seq. livro</span></button><button class="ib-esc" onclick="abrirRota('${esc(r.livro)}')" aria-label="Rota do livro" title="Rota do livro"><span class="ib-e">🗺️</span><span class="ib-n">Mapa</span></button><button onclick="horaLivro('${r.id}')" aria-label="Hora do livro" title="Que horas começou e terminou este livro"${r.ini||r.fim?' class="hr-on"':""}><span class="ib-e">⏱️</span><span class="ib-n">Tempo</span></button><button onclick="editar('${r.id}')" aria-label="Editar"><span class="ib-e">✏️</span><span class="ib-n">Editar</span></button><button class="ib-esc" onclick="novaChave('${r.id}')" aria-label="Chave" title="Tenho a chave de um endereço deste livro"><span class="ib-e">🔑</span><span class="ib-n">Tenho a chave</span></button><button class="ib-esc" onclick="del('${r.id}')" aria-label="Excluir" title="${executado(r)&&!duplicado(r)?"Já executado: não pode excluir":"Mandar pra lixeira"}"><span class="ib-e">${executado(r)&&!duplicado(r)?"🔒":"🗑️"}</span><span class="ib-n">${executado(r)&&!duplicado(r)?"Executado":"Lixeira"}</span></button><button class="ib-mais" type="button" onclick="maisLivro(this)" aria-label="Mais opções do livro"><span class="ib-e">⋮</span><span class="ib-n">Mais</span></button></div></div>`;
   const cpL=cidadePrincipal(),cidadesDaLista=[...new Set(rs.map(r=>normLoc(r.localidade)))].sort((x,y)=>(y===cpL)-(x===cpL));
   if(rs.length&&!filtroCidade&&cidadesDaLista.length>1){
     // mesma etapa em mais de uma cidade: separa com o subtotal de cada uma
     $("lista").innerHTML=cidadesDaLista.map(k=>{const g=rs.filter(r=>normLoc(r.localidade)===k);return `<div class="grupo-cid">📍 ${esc(nomeCidade(k,m))} <span>${g.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras · ${g.length} livro(s)</span></div>`+g.map(itemHtml).join("")}).join("");
-  }else $("lista").innerHTML=rs.length?rs.map(itemHtml).join(""):(imps.length?"":"<div style='font-size:13px;color:#6b7280;padding:8px 0'>Nenhum registro desta etapa neste mês.</div>");
+  }else $("lista").innerHTML=rs.length?(()=>{const ds=[...new Set(rs.map(r=>r.data))];if(ds.length<2)return rs.map(itemHtml).join("");
+    const dE=diaDaEtapa(m,etapa);
+    return ds.map(d=>{const g=rs.filter(r=>r.data===d),gl=g.filter(r=>!r.releitura),at=dE&&d>dE?difDiasISO(d,dE):0;
+      return `<div class="grupo-cid grupo-dia">📅 ${semISO(d)} ${fmt(d).slice(0,5)} <span>${gl.reduce((t,r)=>t+r.qtd,0).toLocaleString("pt-BR")} leituras · ${gl.length} livro(s)${at?" · ⏰ "+at+" dia(s) de atraso":""}</span></div>`+g.map(itemHtml).join("")}).join("")})():(imps.length?"":"<div style='font-size:13px;color:#6b7280;padding:8px 0'>Nenhum registro desta etapa neste mês.</div>");
   if(imps.length)$("lista").innerHTML+=imps.map(x=>`<div class="imp-item"><span>🚫 ${x.qtd} não lido(s) · ${filtroCidade?"Etapa "+p2(x.etapa)+" · ":""}${fmt(x.data)} · ${esc(x.localidade||"")}${x.ajuda?" 🤝":""}</span><span style="flex:none"><button type="button" onclick="editImp('${x.id}')" aria-label="Corrigir">✏️</button><button type="button" onclick="delImp('${x.id}')" aria-label="Apagar">🗑️</button></span></div>`).join("");
   {const av=$("resseqAviso"),lst=(filtroRel||filtroCidade)?[]:resseqDoMes(m,etapa);
    // 🖨️ prédio que imprimiu no mês passado e ainda não foi lançado neste mês
@@ -1993,18 +2057,19 @@ function render(){atualizarNomes();
   // ⏱️ hora que começou / terminou a etapa + leituras por hora
   {const hb=$("horaEtapa"),k=m+"|"+etapa,v=horas[k]||{},incH=v.d?livrosDoHorario(m,etapa,v):null,outrosDias=!!incH&&incH.length<registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.qtd).length,atrasados=incH?incH.filter(r=>r.data!==v.d).length:0,q=incH&&outrosDias?incH.reduce((a,r)=>a+r.qtd,0):leitEtapa(m,etapa),dE=diaDaEtapa(m,etapa);
    const mostra=!filtroRel&&!filtroCidade&&(q>0||dE===hoje()||v.ini||v.fim);hb.hidden=!mostra;
-   const el=etapaLivros(m,etapa),estN=registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.est).length;
+   const el=etapaLivros(m,etapa),estN=registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.est).length,estNovo=registros.filter(r=>r.etapa===etapa&&r.data.startsWith(m)&&!r.releitura&&r.est&&!r.cong).length,dSel=$("data").value||hoje(),plus=!!(v.ini&&v.fim&&v.d&&v.d!==dSel&&dividirHoras()&&registros.some(r=>r.etapa===etapa&&r.data===dSel&&!r.releitura&&r.qtd&&!(incH||[]).includes(r)));
    if(mostra){const du=el.n&&!estN?el.min:duracao(v),ph=el.n&&!estN?porHora(el.q,el.min):porHora(q,du),b=baseHoras();
      let base="";if(b.media){base=`📊 Sua base: <b>${b.media}</b> leituras/hora`+(b.n>1?` · média de ${b.n} etapas`:"")+(b.melhor>b.media?` · 🏆 melhor ${b.melhor}/h`:"");
        if(ph&&b.n>1)base+=ph>b.media?` · <span style="color:#15803d">▲ acima da base</span>`:ph<b.media?` · <span style="color:#b45309">▼ abaixo da base</span>`:" · = na base"}
      const ea=etapaLivros(somaMes(m,-1),etapa),metaE=ea.n?`<div class="hr-base">🎯 Mês passado esta etapa: <b>${fmtDur(ea.min)}</b> trabalhadas · ${porHora(ea.q,ea.min)}/h${el.n?(el.min<ea.min?' · <span style="color:#15803d">▲ mais rápido</span>':el.min>ea.min?' · <span style="color:#b45309">▼ mais devagar</span>':""):""}</div>`:"";
      if(el.n&&!estN){hb.innerHTML=`<div class="hr-et"><div class="hr-res">⏳ ${el.ini} → ${el.fim} · <b>${fmtDur(el.min)}</b> trabalhadas · ⚡ <b>${ph}</b> leituras/hora</div><div class="hr-base">pelos livros com ⏱️ · pausa não conta${q>el.q?" · tem livro sem horário":""}</div>`+metaE+(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`}else{
-     hb.innerHTML=`<div class="hr-et"><div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label>${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`}</div>`
-       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${estN?` <small>(~ dividido entre ${estN} livro${estN>1?"s":""}${atrasados?", com "+atrasados+" atrasado"+(atrasados>1?"s":""):""}${outrosDias&&!atrasados?" de "+(v.d===hoje()?"hoje":v.d.slice(8)+"/"+v.d.slice(5,7)):""})</small>`:""}${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
-       +(v.ini&&v.fim?`<label class="hr-div"><input type="checkbox" id="hrDiv"${dividirHoras()?" checked":""}> ~ dividir o tempo entre os livros</label>`:"")
+     hb.innerHTML=`<div class="hr-et">${plus?`<div class="hr-res hr-addbox"><button type="button" id="hrMais">+ Adicionar horário de ${fmt(dSel).slice(0,5)}</button></div>`:`<div class="hr-lin"><label>▶ Começou<input type="time" id="hrIni" value="${v.ini||""}"></label><label>⏹ Terminou<input type="time" id="hrFim" value="${v.fim||""}"></label>${!v.ini||!v.fim?`<button type="button" id="hrAgora">⏱️ Agora</button>`:`<button type="button" id="hrLimpa" aria-label="Limpar horas">🗑️</button>`}</div>`}`
+       +(du?`<div class="hr-res">⏳ ${fmtDur(du)} de etapa${estNovo?` <small>(~ dividido entre ${estNovo} livro${estNovo>1?"s":""}${atrasados?", com "+atrasados+" atrasado"+(atrasados>1?"s":""):""}${outrosDias&&!atrasados?" de "+(v.d===hoje()?"hoje":v.d.slice(8)+"/"+v.d.slice(5,7)):""})</small>`:""}${ph?` · ⚡ <b>${ph}</b> leituras/hora`:" · lance os livros pra ver as leituras/hora"}</div>`:v.ini?`<div class="hr-res">⏳ Começou às ${v.ini} · toque em ⏱️ Agora quando terminar</div>`:`<div class="hr-res" style="color:#6b7280;font-weight:600">💡 Sem cronometrar livro por livro: no fim do serviço, coloque aqui a hora que começou e terminou a etapa inteira.</div>`)
+       +congLinhas(m,etapa)+(v.ini&&v.fim?`<label class="hr-div"><input type="checkbox" id="hrDiv"${dividirHoras()?" checked":""}> ~ dividir o tempo entre os livros</label>`:"")
        +(base?`<div class="hr-base">${base}</div>`:"")+diaTrab()+(bl=>bl.media?`<div class="hr-base hr-rk" onclick="abrirRankHora(mes())">📗 Por livro: <b>${bl.media}</b> leituras/hora`+(bl.n>1?` · média de ${bl.n} livros`:"")+(bl.melhor>bl.media?` · 🏆 melhor ${bl.melhor}/h`:"")+` · <u>⚡ ranking</u></div>`:"")(baseLivros())+rkHorLink()+`</div>`;
      }
      recolherHora(hb);
+     {const hm=$("hrMais");if(hm)hm.onclick=()=>congelarHorario(m,etapa,k)}
      if($("hrIni")){
      let pend=false;
      const grava=agora=>{const ni=$("hrIni").value,nf=$("hrFim").value;if(ni||nf)horas[k]={ini:ni,fim:nf,d:$("data").value||hoje(),t:Date.now()};else delete horas[k];salvarHoras();
@@ -2026,7 +2091,7 @@ function ordemId(a,b){const x=+a.id,y=+b.id;return(isFinite(x)&&isFinite(y)&&x!=
 // 📚 livros que fazem parte do horário da etapa: os do dia do horário + os atrasados que foram lançados (e feitos) no mesmo dia em que o horário foi marcado
 function criadoNoDia(r,t){const i=Math.floor(+r.id);return isFinite(i)&&i>1e12&&new Date(i).toDateString()===new Date(t).toDateString()}
 function livrosDoHorario(m,n,v){const tds=registros.filter(r=>r.etapa===+n&&r.data.startsWith(m)&&!r.releitura&&r.qtd);if(!v||!v.d)return tds;
-  const t=v.t||Date.now();return tds.filter(r=>r.data===v.d||(r.data<v.d&&criadoNoDia(r,t)))}
+  const t=v.t||Date.now();return tds.filter(r=>!r.cong&&(r.data===v.d||(r.data<v.d&&criadoNoDia(r,t))))}
 function ratearEtapas(todos){
   const on=dividirHoras(),mm=mes(),mp=somaMes(mm,-1);let mudou=false;
   const ehEst=x=>!!x.est&&x.est===(x.ini+"|"+x.fim);
@@ -2034,7 +2099,7 @@ function ratearEtapas(todos){
   registros.forEach(r=>{if(r.est&&!ehEst(r)){delete r.est;mudou=true}});
   let Q=0,D=0;registros.forEach(x=>{if(!x.releitura&&x.qtd&&duracao(x)&&!x.est){Q+=x.qtd;D+=duracao(x)}});const media=D?Q/D:0;
   const taxa=r=>{let u=null;registros.forEach(x=>{if(x.id!==r.id&&!x.releitura&&x.qtd&&!x.est&&duracao(x)&&mesmoLivro(x.livro,r.livro)&&x.data<r.data&&(!u||x.data>u.data))u=x});return u?u.qtd/duracao(u):0};
-  const limpa=r=>{delete r.ini;delete r.fim;delete r.min;delete r.est;mudou=true};
+  const limpa=r=>{if(r.cong)return;delete r.ini;delete r.fim;delete r.min;delete r.est;mudou=true};
   // estimativa sem horário da etapa (ou com a opção desligada) some
   registros.forEach(r=>{if(!r.est)return;const v=horas[r.data.slice(0,7)+"|"+r.etapa];if(!on||!v||!v.ini||!v.fim)limpa(r)});
   if(on)Object.keys(horas).forEach(k=>{const[m,n]=k.split("|"),v=horas[k];if(!v||!v.ini||!v.fim)return;if(!todos&&m!==mm&&m!==mp)return;
@@ -2096,6 +2161,7 @@ function atualizarChip(){
     $("cicloBadge").hidden=true;$("dataTxt").parentNode.classList.remove("atrasado");
     info.hidden=false;info.className="cal-info ferias"+((fe.tipo||"Férias")==="Férias"?" azul":"");
     info.textContent=(fe.tipo==="Luto"?"🖤 ":"🏖️ ")+(fe.tipo||"Férias")+(fe.ini===fe.fim?" — dia "+fe.ini.slice(8)+"/"+fe.ini.slice(5,7):" — de "+fe.ini.slice(8)+"/"+fe.ini.slice(5,7)+" até "+fe.fim.slice(8)+"/"+fe.fim.slice(5,7))+(/^(Férias|Folga)/.test(fe.tipo||"Férias")?". Bom descanso!":".");
+    {const bt=document.createElement("button");bt.type="button";bt.className="cal-tirar";bt.textContent="🗑️ Tirar";bt.onclick=ev=>{ev.stopPropagation();tirarMarcaDia(fe,h)};info.appendChild(bt)}
     return;
   }
   if(!e&&cal[h.slice(0,7)]){
@@ -2191,10 +2257,10 @@ function abrirFolgaPend(pend){
   const sel=new Set(),f=document.createElement("div");f.className="modal-fundo obs-fundo";
   const fecha=()=>f.remove();
   function desenha(){
-    f.innerHTML=`<div class="modal obs-modal"><h3>🟣 Dias que não trabalhei</h3><div class="hint">Toque nos dias e depois no motivo. O dia sai das pendentes e fica marcado no calendário.</div>`
+    f.innerHTML=`<div class="modal obs-modal fp-modal"><h3>🟣 Dias que não trabalhei</h3><div class="hint">1º toque no dia (ou nos dias) · 2º toque no motivo. O dia sai das pendentes e fica roxo no calendário.</div>`
       +`<div class="fp-chips">`+pend.map(p=>`<button type="button" class="fp-chip${sel.has(p.dia)?" on":""}" data-d="${p.dia}">Et. ${p2(p.etapa)} <small>${p.dia.slice(8)}/${p.dia.slice(5,7)}</small></button>`).join("")+`</div>`
       +`<button type="button" class="fp-todas">${sel.size===pend.length?"Desmarcar todas":"Marcar todas"}</button>`
-      +`<div class="fp-tipos">`+["Folga eleição","Luto","Atestado","Outro"].map(t=>`<button type="button" class="fp-tipo" data-t="${t}"${sel.size?"":" disabled"}>${t}</button>`).join("")+`</div>`
+      +`<div class="hint" style="margin-top:6px">${sel.size?"Motivo para "+sel.size+" dia(s):":"👆 Primeiro toque no dia, aí escolha o motivo"}</div><div class="fp-tipos">`+["Folga eleição","Luto","Atestado","Outro"].map(t=>`<button type="button" class="fp-tipo" data-t="${t}"${sel.size?"":" disabled"}>${t}</button>`).join("")+`</div>`
       +`<div class="obs-bts" style="grid-template-columns:1fr"><button type="button" class="fp-canc">Cancelar</button></div></div>`;
     f.querySelectorAll(".fp-chip").forEach(b=>b.onclick=()=>{const d=b.dataset.d;sel.has(d)?sel.delete(d):sel.add(d);desenha()});
     f.querySelector(".fp-todas").onclick=()=>{if(sel.size===pend.length)sel.clear();else pend.forEach(p=>sel.add(p.dia));desenha()};
@@ -2223,6 +2289,17 @@ function desenharFerias(){
     const tot=anos[a].reduce((t,f)=>t+diasEntre(f.fim,f.ini)+1,0);
     return `<div class="label" style="margin-top:8px">${a} — ${tot} dias no total</div>`+anos[a].map(f=>`<div class="fer-item"><span>🏖️ <b>${esc(f.tipo||"Férias")}</b> · ${fmtCurto(f.ini)} até ${fmtCurto(f.fim)} (${diasEntre(f.fim,f.ini)+1} dias)</span><button type="button" onclick="apagarFerias('${f.id}')" aria-label="Apagar">🗑️</button></div>`).join("");
   }).join("");
+}
+// 🗑️ tira a marcação (luto/folga/férias) só deste dia; os outros dias do período continuam
+function tirarMarcaDia(fe,dia){
+  const um=fe.ini===fe.fim,tipo=fe.tipo||"Férias",dd=dia.slice(8)+"/"+dia.slice(5,7);
+  const msg=um?"Tirar "+tipo+" do dia "+dd+"?\n\nO dia volta ao normal no calendário.":"Tirar só o dia "+dd+" de "+tipo+" ("+fmtCurto(fe.ini)+" até "+fmtCurto(fe.fim)+")?\n\nOs outros dias do período continuam.";
+  if(!confirm(msg))return;
+  ferias=ferias.filter(x=>x!==fe&&String(x.id)!==String(fe.id));
+  let k=1;
+  if(fe.ini<dia)ferias.push({id:Date.now()+k++,ini:fe.ini,fim:somaDias(dia,-1),tipo:fe.tipo});
+  if(dia<fe.fim)ferias.push({id:Date.now()+k++,ini:somaDias(dia,1),fim:fe.fim,tipo:fe.tipo});
+  salvarFerias();desenharCal();render();
 }
 function apagarFerias(id){if(!confirm("Apagar este período?"))return;ferias=ferias.filter(f=>String(f.id)!==String(id));salvarFerias();desenharFerias();desenharCal();render()}
 $("feriasBtn").onclick=()=>{$("ferIni").value="";$("ferDias").value="";$("ferFimData").value="";mostrarFimFerias();desenharFerias();$("feriasFundo").hidden=false};
@@ -3331,7 +3408,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.67";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.69";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3886,7 +3963,7 @@ barra.addEventListener("click",e=>{
   if(a==="int"){const v=prompt("☕ Quantos minutos de intervalo (almoço, descanso) tirar do dia?\n(0 = nenhum)",String(interv[d]||0));if(v===null)return;const n=parseInt(v,10);if(isNaN(n)||n<0)return;if(n)interv[d]=n;else delete interv[d];salvaF();resumo();return}
   if(a==="fechar"){
     if(cronos.length&&!confirm("Tem cronômetro aberto ("+cronos.length+").\n\nEncerrar o dia mesmo assim? O fim do dia será o último livro terminado."))return;
-    fechado[d]=rs.length;salvaF();resumo()
+    perguntarSeqNoFim(d,rs,()=>{fechado[d]=rs.length;salvaF();resumo()})
   }
 });
 function resumo(){
