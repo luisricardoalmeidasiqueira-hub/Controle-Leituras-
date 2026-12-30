@@ -805,7 +805,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.71</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.72</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -3426,7 +3426,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.71";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.72";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3827,12 +3827,27 @@ function abrirFolha(tit,itens){let f=$("folhaFundo");if(!f){f=document.createEle
   f.hidden=false;f.onclick=e=>{if(e.target===f)f.hidden=true};f.querySelector(".folha-x").onclick=()=>f.hidden=true;
   f.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{f.hidden=true;itens[+b.dataset.i].fn()})}
 function dotDe(el){if(!el||el.hidden)return "";if(el.classList.contains("atr"))return "verm";if(el.classList.contains("ok"))return "";return "lar"}
+// ---------- 📁 Arquivo 2026: só consulta, não altera nada ----------
+function abrirArquivo2026(){
+  let f=$("arqFundo");if(!f){f=document.createElement("div");f.id="arqFundo";f.className="modal-fundo";document.body.appendChild(f)}
+  const br=d=>d?d.slice(8)+"/"+d.slice(5,7):"—";
+  const meses=Array.from({length:12},(_,i)=>"2026-"+p2(i+1)).map(m=>{
+    const datas=cal[m]&&cal[m].some(Boolean)?cal[m]:(CAL_PADRAO[m]||[]).map(d=>m+"-"+p2(d));
+    const regs=registros.filter(r=>String(r.data||"").startsWith(m));
+    const linhas=Array.from({length:18},(_,i)=>{
+      const ls=regs.filter(r=>+r.etapa===i+1).sort((a,b)=>a.data.localeCompare(b.data));
+      return `<div style="padding:7px 0;border-top:1px solid #8884"><b>Etapa ${p2(i+1)}</b> · calendário ${br(datas[i])}`+ls.map(r=>`<div style="font-size:13px;padding-left:10px">${br(r.data)} · livro ${esc(r.livro||"—")} · qtd ${esc(r.qtd||0)}${r.releitura?" · releitura":""}${r.localidade?" · "+esc(r.localidade):""}</div>`).join("")+`</div>`}).join("");
+    return `<details style="margin:8px 0"><summary style="padding:8px 0;font-weight:bold">${nomeMes(m)} · ${regs.length} lançamento(s)</summary>${linhas}</details>`}).join("");
+  f.innerHTML=`<div class="modal"><div class="modal-top"><button type="button" class="voltar">‹ Voltar</button><h3>📁 Arquivo 2026</h3></div>${meses}</div>`;
+  f.hidden=false;f.querySelector(".voltar").onclick=()=>f.hidden=true;
+}
 function abrirMenu(){const rd=dotDe($("relBadge")),gd=dotDe($("guardDot"));
   abrirFolha("☰ Mais",[
     ...(()=>{const bc=$("bannerCal"),a=bc&&!bc.hidden?anoParaLancar():0;return a?[{e:"📅",t:"Lançar calendário de "+a,s:"escolha a foto do calendário que a empresa mandou",fn:()=>bc.click()}]:[]})(),
     {e:"🔎",t:"Procurar livro",s:"todos os meses em que o livro foi lançado",fn:()=>procurarLivro()},
     {e:"🔑",t:"Minhas chaves",s:chaves.length?"endereços em que você tem a chave":"marque os endereços em que você tem a chave",fn:abrirChaves},
     {e:"🗓️",t:"Calendário 2027",s:"calendário de leitura · dá pra compartilhar",fn:verCalAno},
+    {e:"📁",t:"Calendário de leitura 2026",s:"arquivo · só consulta",fn:abrirArquivo2026},
     {e:"📷",t:"Foto do Resumo por Mensagem",s:"pergunta em qual livro guardar",fn:()=>{nlAlvo="impQtd";nlBtn="nlFotoBtn";$("nlArq").click()}},
     {e:"📝",t:"Releituras",s:rd==="verm"?"releitura passou da semana":rd?"tem releitura pra confirmar ou lançar":"",dot:rd,fn:()=>$("relBtn").click()},
     {e:"🎞️",t:"Leituras arquivadas",s:gd?"tem leitura pra lançar no PDA":"foto agora, lança no PDA depois",dot:gd,fn:()=>$("guardBtn").click()},
