@@ -762,7 +762,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <button id="mesProx" class="nav" type="button" aria-label="Próximo mês">›</button>
 <button id="voltarHoje" class="nav voltar-hoje" type="button" hidden>↩ Hoje</button>
 <div class="tot-mes"><b id="total" class="tot-toque">0</b><span id="noMes" class="tot-toque">no mês</span><button id="pctMes" class="pct" type="button" hidden></button></div>
-<div class="mes-chips"><button id="calAnoBtn" class="cal-ano" type="button" title="Calendário de leitura do ano (foto) · dá pra compartilhar" aria-label="Calendário de leitura do ano" onclick="verCalAno()">🗓️</button><button id="cpMesBtn" class="cp-mes" type="button" hidden></button><button id="ajMesBtn" class="aj-mes" type="button" hidden></button><button id="hrMesBtn" class="hr-mes" type="button" hidden></button><button id="nlMesBtn" class="nl-mes" type="button" hidden></button></div>
+<div class="mes-chips"><button id="calAnoBtn" class="cal-ano" type="button" title="Calendário 2027" aria-label="Calendário 2027" onclick="verCalAno()">🗓️</button><button id="cpMesBtn" class="cp-mes" type="button" hidden></button><button id="ajMesBtn" class="aj-mes" type="button" hidden></button><button id="hrMesBtn" class="hr-mes" type="button" hidden></button><button id="nlMesBtn" class="nl-mes" type="button" hidden></button></div>
 </div>
 
 </section>
@@ -805,7 +805,7 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 <input id="arquivoImportar" type="file" accept=".json,application/json" hidden>
 </section>
 </main>
-<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.70</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
+<footer>Desenvolvido por Luís Ricardo de Almeida Siqueira<br>© 2026 Luís Ricardo de Almeida Siqueira — Todos os direitos reservados.<span class="ver">Versão 16.71</span><button type="button" id="iaRod" class="ia-btn" onclick="abrirIA()">🤖 Leitura com IA</button></footer>
 </div>
 
 <!-- Editar registro -->
@@ -880,8 +880,8 @@ details.pda-item summary{max-width:100%;box-sizing:border-box}.pda-rua{min-width
 
 <!-- Calendário de leitura -->
 <div id="calFundo" class="modal-fundo" hidden><div class="modal">
-<div class="modal-top"><button id="calVoltar" class="voltar" type="button">‹ Voltar</button><h3>📅 Calendário de leitura</h3></div>
-<div class="cal-nav cal-nav4"><button id="calAnt" type="button">‹</button><div id="calMes" role="button" tabindex="0" title="Ver o mês todo"></div><button id="calProx" type="button">›</button><label class="cal-lupa" title="Consultar um dia"><span class="ico">🔎</span><span class="rot">Dia</span><input id="calBusca" type="date" aria-label="Consultar um dia"></label><button id="calInfoBtn" type="button" class="cal-info-btn" title="Legenda" aria-label="Legenda"><span class="ico">ℹ️</span><span class="rot">Legenda</span></button><button id="calEditar" class="btn-editar" type="button"><span class="ico">✏️</span><span class="rot">Editar</span></button></div>
+<div class="modal-top"><button id="calVoltar" class="voltar" type="button">‹ Voltar</button><h3 id="calTit">📅 Calendário 2027</h3></div>
+<div class="cal-nav cal-nav4"><button id="calAnt" type="button">‹</button><div id="calMes" role="button" tabindex="0" title="Ver o mês todo"></div><button id="calProx" type="button">›</button><label class="cal-lupa" title="Consultar um dia"><span class="ico">🔎</span><span class="rot">Dia</span><input id="calBusca" type="date" min="2027-01-01" aria-label="Consultar um dia"></label><button id="calInfoBtn" type="button" class="cal-info-btn" title="Legenda" aria-label="Legenda"><span class="ico">ℹ️</span><span class="rot">Legenda</span></button><button id="calEditar" class="btn-editar" type="button"><span class="ico">✏️</span><span class="rot">Editar</span></button></div>
 <div id="calBuscaRes" class="consulta-res" hidden></div>
 <div id="provAviso" class="prov-aviso" hidden>🟡 <b>Provisório</b> — calculado pelo app, pode ter erro. Pra corrigir, toque em ✏️ Editar mês: mudou uma data, as seguintes se ajustam sozinhas.</div>
 <div id="calInfo" class="leg-cal" hidden><div class="leg-mes">13/10 = dia · Et 08 = etapa · 29d = ciclo · <b class="md-at-leg"></b> à esquerda: mês passado foi lida atrasada (toque pra ver os dias) · <b class="bol-rosa"></b> à esquerda: mês passado você não fez · bolinha à direita: este mês → 🟢 no dia · 🔴 lançada atrasada · 🟠 sábado/feriado · 🔵 férias · 🟣 folga · <b class="bol-rosa"></b> não fiz esta etapa (li em outro lugar) · ⚪ passou e não lançou · toque num dia pra ver</div><div class="legenda"><span><i style="background:#fee2e2;border:1px solid #f87171"></i>Sábado</span><span><i style="background:#ffedd5;border:1px solid #fb923c"></i>Feriado com leitura</span><span><i style="background:#fef9c3;border:1px solid #facc15"></i>Provisório</span><span><i style="background:#dbeafe;border:1px solid #60a5fa"></i>Férias</span><span><i style="background:#ede9fe;border:1px solid #a78bfa"></i>Folga</span><span>❓ Dia escolhido: mês passado essa etapa foi lida atrasada</span><span style="flex-basis:100%;font-size:11px;color:#6b7280">Bolinha ao lado da data: ⚪ sem leitura · 🟢 no dia · 🟠 sábado/feriado com leitura · 🔵 férias · 🟣 folga · 🟡 atenção · 🔴 atrasada</span><span style="color:#2563eb">"lida 24/09" = dia que você leu de verdade</span></div>
@@ -3040,6 +3040,9 @@ function desenharMesTodo(){
 function alternarMesTodo(){calMesAberto=!calMesAberto;try{localStorage.setItem(KEY+"_mes_todo2",calMesAberto?"1":"0")}catch(e){}desenharCal()}
 function abrirCal(){calMesAberto=false;calEditando=false;calBuscaDia="";$("calBusca").value="";$("calBuscaRes").hidden=true;calVer=($("data").value||hoje()).slice(0,7);desenharCal();mostrarFoto();$("calFundo").hidden=false}
 function desenharCal(){
+  // a tela começa em 2027 (as datas de 2026 ficam só guardadas, pro histórico)
+  if(calVer<"2027-01")calVer="2027-01";
+  $("calTit").textContent="📅 Calendário "+calVer.slice(0,4);
   if($("calApagar")){$("calApagar").title="Apagar calendário de "+calVer.slice(0,4);$("calApagar").setAttribute("aria-label",$("calApagar").title)}
   const pv=ehProv(calVer);
   $("calMes").textContent=(pv?"🟡 ":"")+nomeMes(calVer).charAt(0).toUpperCase()+nomeMes(calVer).slice(1,3)+"/"+calVer.slice(2,4);$("calMes").title=nomeMes(calVer);$("calMes").textContent+=calMesAberto?" ▴":" ▾";desenharMesTodo();
@@ -3195,9 +3198,7 @@ $("calCompTabela").onclick=()=>{
   compartilharImagem(cv.toDataURL("image/png"),"calendario-leitura-"+ano+".png","Calendário de Leitura "+ano);
 };
 // Foto do calendário (a que a empresa manda), guardada reduzida no celular
-// Foto que já vem junto com o app (arquivo calendario-2026.jpg ao lado do index.html no GitHub)
 let fotoPadrao="";
-fetch("calendario-2026.jpg").then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const rd=new FileReader();rd.onload=()=>{fotoPadrao=rd.result;mostrarFoto()};rd.readAsDataURL(b)}).catch(()=>{});
 function fotoAtual(){let f=null;try{f=localStorage.getItem(FOTOKEY)}catch(e){}return f||fotoPadrao}
 function mostrarFoto(){const f=fotoAtual();$("fotoPrev").hidden=!f;$("fotoDica").hidden=!f;if(f)$("fotoPrev").src=f}
 // Ampliar a foto: começa grande o bastante pra ler, arrasta pros lados e usa − / + para ajustar
@@ -3425,7 +3426,7 @@ $("atualizarApp").onclick=async()=>{
 };
 
 // ---------- Atualização automática: ao abrir, confere se tem versão nova no GitHub ----------
-const VERSAO_APP="16.70";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
+const VERSAO_APP="16.71";$("verPill").textContent="v"+VERSAO_APP;if($("verTit"))$("verTit").textContent="versão "+VERSAO_APP;
 function versaoMaior(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 // 🔄 o iPhone abre o app pelo ícone usando uma cópia guardada da página: aqui troca essa cópia pela versão nova
 async function renovarCacheInicio(){try{const base=new URL("./",location.href).href,us=new Set([base,base+"index.html",location.origin+location.pathname]);
@@ -3831,7 +3832,7 @@ function abrirMenu(){const rd=dotDe($("relBadge")),gd=dotDe($("guardDot"));
     ...(()=>{const bc=$("bannerCal"),a=bc&&!bc.hidden?anoParaLancar():0;return a?[{e:"📅",t:"Lançar calendário de "+a,s:"escolha a foto do calendário que a empresa mandou",fn:()=>bc.click()}]:[]})(),
     {e:"🔎",t:"Procurar livro",s:"todos os meses em que o livro foi lançado",fn:()=>procurarLivro()},
     {e:"🔑",t:"Minhas chaves",s:chaves.length?"endereços em que você tem a chave":"marque os endereços em que você tem a chave",fn:abrirChaves},
-    {e:"🗓️",t:"Calendário do ano",s:"foto do calendário de leitura · dá pra compartilhar",fn:verCalAno},
+    {e:"🗓️",t:"Calendário 2027",s:"calendário de leitura · dá pra compartilhar",fn:verCalAno},
     {e:"📷",t:"Foto do Resumo por Mensagem",s:"pergunta em qual livro guardar",fn:()=>{nlAlvo="impQtd";nlBtn="nlFotoBtn";$("nlArq").click()}},
     {e:"📝",t:"Releituras",s:rd==="verm"?"releitura passou da semana":rd?"tem releitura pra confirmar ou lançar":"",dot:rd,fn:()=>$("relBtn").click()},
     {e:"🎞️",t:"Leituras arquivadas",s:gd?"tem leitura pra lançar no PDA":"foto agora, lança no PDA depois",dot:gd,fn:()=>$("guardBtn").click()},
